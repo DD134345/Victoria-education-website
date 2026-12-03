@@ -1,0 +1,51 @@
+{
+  "week_start": "05/10/2026",
+  "days": [
+    {
+      "date": "05/10/2026",
+      "breakfast": "Nước chanh mật ong; Cháo đậu xanh thịt bằm; Bún mọc nấu chua",
+      "lunch": "Cơm gạo ST25; Xíu mại tôm thịt sốt xì dầu; Trứng đảo bông; Cải ngồng luộc; Canh bí xanh thịt bằm; Dưa hấu",
+      "afternoon": "Sữa yến mạch hạt sen; Cháo gà bí đỏ",
+      "snack": "Sữa tươi TH"
+    },
+    {
+      "date": "06/10/2026",
+      "breakfast": "Nước đậu đen rang; Cháo bò băm bí đỏ; Cơm cuộn rong biển",
+      "lunch": "Cơm gạo ST25; Tôm sú hấp xả; Đậu trắng sốt thịt bằm; Su su, cà rốt luộc; Canh cải ngọt nấu thịt bằm; Chuối chín",
+      "afternoon": "Sữa tươi Vinamilk; Nui nấu thịt bằm",
+      "snack": "Nước cam vắt"
+    },
+    {
+      "date": "07/10/2026",
+      "breakfast": "Trà gạo lứt; Cháo cá hồi rau củ; Xôi trứng cút thịt băm",
+      "lunch": "Cơm gạo ST25; Má đùi gà xào nấm; Chả mỡ rim mắm; Cải ngọt luộc; Canh khoai tây, cà rốt hầm xương; Thanh long",
+      "afternoon": "Sữa tươi TH; Phở bò",
+      "snack": "Sữa Yakult"
+    },
+    {
+      "date": "08/10/2026",
+      "breakfast": "Trà xanh mật ong; Cháo gà hạt sen; Phở gà",
+      "lunch": "Cơm gạo ST25; Bò xay rim cà chua; Trứng kho xì dầu; Rau muống luộc; Canh chua thả giá; Dưa hấu",
+      "afternoon": "Sữa chua TH; Cháo thịt bằm bí đỏ",
+      "snack": "Sữa Vinamilk"
+    },
+    {
+      "date": "09/10/2026",
+      "breakfast": "Nước chanh mật ong; Cháo tôm thịt; Cơm bò băm, trứng",
+      "lunch": "Cơm gạo ST25; Sườn chua ngọt; Mỳ Ý sốt thịt bằm; Khoai tây chiên; Canh cải nấu thịt bằm; Chuối chín",
+      "afternoon": "Sữa ngô hạt sen; Súp gà ngô nấm",
+      "snack": "Sữa tươi TH"
+    },
+    {
+      "date": "10/10/2026",
+      "breakfast": "Nước chanh mật ong; Cháo bò rau củ; Bún đậu mọc nấu chua",
+      "lunch": "Cơm gạo ST25; Thịt kho tàu; Đậu phụ rán tẩm hành; Cải ngồng luộc; Canh bí đỏ hầm xương; Dưa hấu",
+      "afternoon": "Sữa tươi TH; Phở gà",
+      "snack": "Sữa Yakult"
+    }
+  ],
+  "approved": true,
+  "approved_by": "newtonthanhha@gmail.com",
+  "approved_at": "16/11/2026 20:00",
+  "source": "fanpage"
+}

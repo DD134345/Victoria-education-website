@@ -1,0 +1,44 @@
+{
+  "week_start": "26/10/2026",
+  "days": [
+    {
+      "date": "26/10/2026",
+      "breakfast": "Nước đậu đen rang; Cháo thịt băm rau củ; Bánh bao hấp",
+      "lunch": "Cơm gạo ST25; Má đùi gà xào nấm; Chả lá lốt; Su su, cà rốt luộc; Canh bí đao nấu thịt băm; Dưa hấu",
+      "afternoon": "Sữa Yakult; Phở bò",
+      "snack": "Nước cam vắt"
+    },
+    {
+      "date": "27/10/2026",
+      "breakfast": "Nước chanh mật ong; Cháo bò rau củ; Bánh cuốn chả",
+      "lunch": "Cơm gạo ST25; Sườn chua ngọt; Trứng cuộn ngũ sắc; Cải ngồng luộc; Canh khoai tây, cà rốt hầm xương; Thanh long",
+      "afternoon": "Sữa ngô hạt sen; Bún gà rau thơm",
+      "snack": "Sữa tươi TH"
+    },
+    {
+      "date": "28/10/2026",
+      "breakfast": "Trà gạo lứt; Cháo sườn rau củ; Bún đậu mọc nấu chua",
+      "lunch": "Cơm gạo ST25; Bò hầm củ quả; Đậu nhồi thịt sốt cà chua; Cải ngọt luộc; Canh bí đỏ hầm xương; Dưa hấu",
+      "afternoon": "Sữa tươi TH; Bánh khoai lang kén",
+      "snack": "Sữa chua uống Yakult"
+    },
+    {
+      "date": "29/10/2026",
+      "breakfast": "Trà xanh mật ong; Cháo gà rau củ; Cơm nắm muối vừng ruốc",
+      "lunch": "Cơm gạo ST25; Cá hồi bơ tỏi; Trứng kho xì dầu; Bắp cải luộc; Canh chua thả giá; Thanh long",
+      "afternoon": "Sữa Yakult; Nui nấu thịt băm",
+      "snack": "Sữa Vinamilk"
+    },
+    {
+      "date": "30/10/2026",
+      "breakfast": "Trà sâm dứa; Cháo tôm thịt rau củ; Xôi thịt bằm",
+      "lunch": "Cơm gạo ST25; Đùi gà KFC; Mỳ Ý sốt thịt băm; Khoai tây chiên; Canh cải nấu thịt băm; Dưa hấu",
+      "afternoon": "Sữa chua TH; Cháo thịt rau xanh",
+      "snack": "Sữa tươi TH"
+    }
+  ],
+  "approved": true,
+  "approved_by": "newtonthanhha@gmail.com",
+  "approved_at": "16/11/2026 20:00",
+  "source": "fanpage"
+}

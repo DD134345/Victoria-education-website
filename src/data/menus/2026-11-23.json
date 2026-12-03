@@ -1,0 +1,37 @@
+{
+  "week_start": "23/11/2026",
+  "days": [
+    {
+      "date": "23/11/2026",
+      "breakfast": "Nước chanh mật ong; Cháo thịt rau củ; Mì gạo nấu thịt bằm",
+      "lunch": "Cơm gạo ST25; Trứng cuộn hành; Thịt kho tàu; Củ cải, cà rốt xào; Canh bí xanh nấu nước hầm xương; Chuối chín",
+      "afternoon": "Mẫu giáo: Sữa tươi TH; Nhà trẻ: Sữa đậu xanh hạt điều; Xôi đậu xanh",
+      "snack": "Dưa hấu"
+    },
+    {
+      "date": "25/11/2026",
+      "breakfast": "Trà gạo lứt; Cháo bò rau củ; Bún thịt viên nấu chua",
+      "lunch": "Cơm gạo ST25; Trứng kho xì dầu; Ruốc thịt cá hồi; Su hào, cà rốt xào; Canh chua thả giá; Chuối chín",
+      "afternoon": "Mẫu giáo: Sữa chua Vinamilk; Nhà trẻ: Sữa ngô yến mạch; Cháo thịt bằm bí đỏ, cà rốt",
+      "snack": "Nước chanh"
+    },
+    {
+      "date": "26/11/2026",
+      "breakfast": "Trà xanh mật ong; Cháo thịt trứng hạt sen đậu xanh; Xôi thịt kho trứng cút",
+      "lunch": "Cơm gạo ST25; Chả mỡ rim mắm; Bò hầm củ quả; Rau cải xào tỏi; Canh rong biển nấu thịt; Quýt ngọt",
+      "afternoon": "Mẫu giáo: Sữa tươi Vinamilk; Nhà trẻ: Sữa bột Nutifood; Phở gà rau thơm",
+      "snack": "Dưa hấu"
+    },
+    {
+      "date": "27/11/2026",
+      "breakfast": "Trà sâm dứa; Cháo tôm rau xanh; Bánh bao nhân thập cẩm",
+      "lunch": "Cơm gạo ST25; Ruốc thịt, vừng, lạc; Tôm rim thịt; Su su, cà rốt luộc; Canh rau cải nấu thịt; Chuối",
+      "afternoon": "Sữa Yakult; Cơm cuộn rong biển",
+      "snack": "Đu đủ"
+    }
+  ],
+  "approved": true,
+  "source": "fanpage",
+  "approved_by": "newtonthanhha@gmail.com",
+  "approved_at": "03/12/2026 20:20"
+}
