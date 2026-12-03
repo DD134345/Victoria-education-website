@@ -2,7 +2,7 @@
 // A route whose data is missing is NOT generated (no "coming soon" pages),
 // and the nav omits it automatically.
 import { getPublished } from './published';
-import siteConfig from '../data/site-config.json';
+import { siteConfig } from './site-config';
 import { photosIn } from './photos';
 
 export const DISCLOSURE_GROUPS = [
@@ -24,6 +24,7 @@ export const PAGE_ROUTES = [
   'chinh-sach-hoc-phi/quy-dinh-nha-truong',
   'chinh-sach-hoc-phi/quy-dinh-tai-chinh',
   'chinh-sach-bao-mat',
+  'dieu-khoan-su-dung',
 ] as const;
 
 const classesFiles = import.meta.glob('../data/classes.json', { eager: true });
@@ -52,6 +53,8 @@ export function visibleRoutes(): Promise<Record<string, boolean>> {
       '/cong-khai/': true,
       '/giao-duc-tuyen-sinh/lop-hoc/': classesReal,
       '/giao-duc-tuyen-sinh/dang-ky/': typeof formUrl === 'string' && formUrl.startsWith('https://'),
+      // Thank-you page exists exactly when the admissions form page does.
+      '/giao-duc-tuyen-sinh/dang-ky/cam-on/': typeof formUrl === 'string' && formUrl.startsWith('https://'),
       '/gioi-thieu/giao-vien/': teachers.length >= 1,
       '/gioi-thieu/hoi-dong-giao-duc/': council.length >= 1,
       '/giao-duc-tuyen-sinh/thuc-don/': menus.length >= 1,

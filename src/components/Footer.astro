@@ -33,6 +33,7 @@ const hoursText =
 
 const telHref = show(site.hotline) ? `tel:${String(site.hotline).replace(/[^\d+]/g, '')}` : '';
 const privacy = await isVisible('/chinh-sach-bao-mat/');
+const terms = await isVisible('/dieu-khoan-su-dung/');
 const year = new Date().getFullYear();
 ---
 <div class="footer-wave" aria-hidden="true">
@@ -109,6 +110,7 @@ const year = new Date().getFullYear();
         <li><a href="/cong-khai/">Công khai thông tin</a></li>
         <li><a href="/lien-he/">Liên hệ</a></li>
         {privacy && <li><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></li>}
+        {terms && <li><a href="/dieu-khoan-su-dung/">Điều khoản sử dụng</a></li>}
       </ul>
     </div>
   </div>

@@ -41,7 +41,7 @@ const {
   </div>
   <div class="consent-notice__actions">
     <label class="consent-notice__checkbox" for={checkboxId}>
-      <input type="checkbox" id={checkboxId} required />
+      <input type="checkbox" id={checkboxId} required aria-describedby={`${checkboxId}-error`} />
       <span class="consent-notice__checkbox-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
           <polyline points="20 6 9 17 4 12"></polyline>
@@ -53,36 +53,45 @@ const {
       type="button"
       id={buttonId}
       class="consent-notice__button"
-      disabled
       aria-controls={formContainerId}
       aria-expanded="false"
     >
       {buttonLabel}
     </button>
   </div>
+  <p id={`${checkboxId}-error`} class="consent-notice__error" role="alert" hidden>
+    Vui lòng đánh dấu ô đồng ý ở trên trước khi tiếp tục đăng ký.
+  </p>
   <div id={formContainerId} class="consent-notice__form-container" hidden aria-live="polite">
     <slot name="form-embed" />
   </div>
 </section>
 
 <script is:inline>
-  // Vanilla JS island: enable button when checkbox checked, show form embed
-  // IDs are read from the rendered elements
+  // Vanilla JS island: show the form only after consent. Clicking without the
+  // box ticked shows an inline error (checklist item 13) instead of a silently
+  // disabled button.
   const checkbox = document.querySelector('.consent-notice__checkbox input[type="checkbox"]');
   const button = document.querySelector('.consent-notice__button');
   const formContainer = document.querySelector('.consent-notice__form-container');
+  const error = document.querySelector('.consent-notice__error');
 
   if (checkbox && button && formContainer) {
     checkbox.addEventListener('change', () => {
-      button.disabled = !checkbox.checked;
-      button.setAttribute('aria-expanded', checkbox.checked.toString());
+      if (checkbox.checked && error) { error.hidden = true; checkbox.removeAttribute('aria-invalid'); }
     });
     button.addEventListener('click', () => {
-      if (checkbox.checked) {
-        formContainer.hidden = false;
-        button.hidden = true;
-        checkbox.closest('.consent-notice__checkbox')?.classList.add('consent-notice__checkbox--done');
+      if (!checkbox.checked) {
+        if (error) error.hidden = false;
+        checkbox.setAttribute('aria-invalid', 'true');
+        checkbox.focus();
+        return;
       }
+      formContainer.hidden = false;
+      button.hidden = true;
+      button.setAttribute('aria-expanded', 'true');
+      checkbox.closest('.consent-notice__checkbox')?.classList.add('consent-notice__checkbox--done');
+      formContainer.dispatchEvent(new CustomEvent('consent:granted', { bubbles: true }));
     });
   }
 </script>
@@ -183,6 +192,17 @@ const {
   .consent-notice__form-container:not([hidden]) { display: block; }
 
   .consent-notice__checkbox--done { opacity: 0.6; pointer-events: none; }
+
+  .consent-notice__error {
+    margin: var(--space-3) 0 0;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border-left: 4px solid var(--accent-strong);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+  .consent-notice__checkbox input[aria-invalid="true"] + .consent-notice__checkbox-mark { border-color: var(--accent-ink); box-shadow: 0 0 0 3px var(--accent-soft); }
 
   @media (prefers-reduced-motion: reduce) {
     .consent-notice__checkbox-mark, .consent-notice__checkbox-mark svg, .consent-notice__button { transition: none; }

@@ -13,13 +13,24 @@ const files = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 
+// Photos staff placed via WordPress > "Ảnh trang web" (scripts/wp-sync.mjs, gitignored).
+// Same keys; a WordPress photo replaces the repo photo in the same slot.
+const wpFiles = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/photos-wp/**/*.{jpg,jpeg,png,webp,avif}',
+  { eager: true },
+);
+const wpAltFiles = import.meta.glob<{ default: { alt?: Record<string, string> } }>('../data/photos-wp.json', { eager: true });
+
 const byKey = new Map<string, ImageMetadata>();
-for (const [path, mod] of Object.entries(files)) {
-  const key = path.replace(/^.*\/assets\/photos\//, '').replace(/\.[^.]+$/, '').toLowerCase();
+for (const [path, mod] of [...Object.entries(files), ...Object.entries(wpFiles)]) {
+  const key = path.replace(/^.*\/assets\/photos(-wp)?\//, '').replace(/\.[^.]+$/, '').toLowerCase();
   byKey.set(key, mod.default);
 }
 
-const altMap = ((photoMeta as { alt?: Record<string, string> }).alt ?? {}) as Record<string, string>;
+const altMap = {
+  ...((photoMeta as { alt?: Record<string, string> }).alt ?? {}),
+  ...(Object.values(wpAltFiles)[0]?.default?.alt ?? {}),
+} as Record<string, string>;
 
 /** The image for a slot key, or undefined while the owner hasn't added it. */
 export const photo = (key: string): ImageMetadata | undefined => byKey.get(key.toLowerCase());

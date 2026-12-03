@@ -6,7 +6,8 @@
 import PageLayout from '../../../layouts/PageLayout.astro';
 import ConsentNotice from '../../../components/ConsentNotice.astro';
 import { onlyIf, isVisible } from '../../../lib/nav';
-import siteConfig from '../../../data/site-config.json';
+import { site, telHref } from '../../../lib/site';
+import { siteConfig } from '../../../lib/site-config';
 
 export async function getStaticPaths() {
   const raw = (siteConfig as Record<string, unknown>).admissionsFormUrl;
@@ -16,22 +17,83 @@ export async function getStaticPaths() {
 
 const formUrl = new URL(String((siteConfig as Record<string, unknown>).admissionsFormUrl));
 formUrl.searchParams.set('embedded', 'true');
+const openUrl = formUrl.toString().replace('embedded=true', '');
 const privacy = await isVisible('/chinh-sach-bao-mat/');
 const body = 'Thông tin phụ huynh điền vào biểu mẫu được gửi trực tiếp tới bộ phận tuyển sinh của nhà trường qua Google Form. Website không lưu, không đọc và không xử lý các thông tin này.';
 ---
 <PageLayout title="Đăng ký tuyển sinh" eyebrow="Giáo dục – Tuyển sinh" tone="pink"
   lead="Để lại thông tin, bộ phận tuyển sinh sẽ liên hệ để hẹn lịch tham quan trường.">
   <ConsentNotice body={body}>
-    <div slot="form-embed" class="form-embed">
+    <div slot="form-embed" class="form-embed" data-state="loading">
+      <!-- Loading state (item 12): skeleton until the iframe fires load. -->
+      <div class="form-embed__loading" role="status" aria-live="polite">
+        <span class="form-embed__spinner" aria-hidden="true"></span>
+        <span>Đang tải biểu mẫu…</span>
+        <div class="form-embed__skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <!-- Error state (item 13): shown if the form has not loaded after 15 s. -->
+      <div class="form-embed__error" role="alert" hidden>
+        <p><strong>Biểu mẫu chưa tải được.</strong> Có thể do mạng chậm hoặc trình duyệt chặn Google Form.</p>
+        <p class="form-embed__error-actions">
+          <a class="btn btn--pink" href={openUrl} rel="noopener" target="_blank">Mở biểu mẫu trong tab mới</a>
+          {telHref ? <a class="btn btn--outline" href={telHref}>Gọi {site.hotline}</a> : <a class="btn btn--outline" href="/lien-he/">Liên hệ nhà trường</a>}
+        </p>
+      </div>
       <iframe src={formUrl.toString()} title="Biểu mẫu đăng ký tuyển sinh (Google Form)" loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin">Đang tải biểu mẫu…</iframe>
-      <p class="form-embed__alt">Biểu mẫu không hiển thị? <a href={formUrl.toString().replace('embedded=true', '')} rel="noopener" target="_blank">Mở biểu mẫu trong tab mới</a>.</p>
+      <!-- After submit the iframe reloads with Google's confirmation: point to the thank-you page (item 14). -->
+      <p class="form-embed__done" hidden>Đã gửi biểu mẫu? <a class="btn btn--green" href="/giao-duc-tuyen-sinh/dang-ky/cam-on/">Xem các bước tiếp theo</a></p>
+      <p class="form-embed__alt">Biểu mẫu không hiển thị? <a href={openUrl} rel="noopener" target="_blank">Mở biểu mẫu trong tab mới</a>.</p>
     </div>
   </ConsentNotice>
   {privacy && <p class="privacy">Xem đầy đủ <a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a> của nhà trường.</p>}
 </PageLayout>
 
+<script is:inline>
+  (function () {
+    var box = document.querySelector('.form-embed');
+    if (!box) return;
+    var frame = box.querySelector('iframe');
+    var loading = box.querySelector('.form-embed__loading');
+    var error = box.querySelector('.form-embed__error');
+    var done = box.querySelector('.form-embed__done');
+    var loads = 0, timer = 0;
+    function startTimer() {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (loads === 0) { box.dataset.state = 'error'; loading.hidden = true; error.hidden = false; }
+      }, 15000);
+    }
+    frame.addEventListener('load', function () {
+      loads++;
+      clearTimeout(timer);
+      box.dataset.state = 'ready';
+      loading.hidden = true;
+      error.hidden = true;
+      // 2nd+ load = the form moved on (next section or the confirmation screen).
+      if (loads > 1) done.hidden = false;
+    });
+    // The iframe sits in a hidden container until consent; start the clock then.
+    document.addEventListener('consent:granted', startTimer);
+    if (!box.closest('[hidden]')) startTimer();
+  })();
+</script>
+
 <style>
+  .form-embed { position: relative; }
+  .form-embed__loading { display: grid; justify-items: center; gap: var(--space-3); padding: var(--space-6) 0; color: var(--muted); }
+  .form-embed[data-state="loading"] iframe { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  .form-embed__spinner { width: 32px; height: 32px; border-radius: 50%; border: 4px solid var(--accent-soft); border-top-color: var(--accent-strong); animation: spin 0.9s linear infinite; }
+  .form-embed__skeleton { width: 100%; display: grid; gap: var(--space-4); margin-top: var(--space-4); }
+  .form-embed__skeleton i { display: block; height: 56px; border-radius: 12px; background: linear-gradient(90deg, var(--brand-soft) 25%, #fff 50%, var(--brand-soft) 75%); background-size: 200% 100%; animation: shimmer 1.4s ease-in-out infinite; }
+  .form-embed__skeleton i:first-child { height: 96px; }
+  .form-embed__error { padding: var(--space-5); border-radius: 16px; background: #fff; border-left: 6px solid var(--accent-strong); }
+  .form-embed__error-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: 0; }
+  .form-embed[data-state="error"] iframe { display: none; }
+  .form-embed__done { text-align: center; margin-top: var(--space-4); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  @media (prefers-reduced-motion: reduce) { .form-embed__spinner, .form-embed__skeleton i { animation: none; } }
   .form-embed iframe { width: 100%; min-height: 1100px; border: 0; border-radius: 16px; background: #fff; }
   .form-embed__alt { font-size: var(--text-sm); color: var(--muted); margin-top: var(--space-3); }
   .privacy { text-align: center; margin: 0 auto; }

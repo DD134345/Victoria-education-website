@@ -1,6 +1,6 @@
 // Site facts come ONLY from src/data/site-config.json (written by the owner).
 // Values still marked "TODO-OWNER" are placeholders; WEB-13 replaces them.
-import siteConfig from '../data/site-config.json';
+import { siteConfig } from './site-config'; // site-config.json + WordPress overlay
 
 export const site = {
   name: siteConfig.name,

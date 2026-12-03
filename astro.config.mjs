@@ -28,7 +28,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'vi', locales: { vi: 'vi-VN', en: 'en-US' } },
-      filter: (page) => !page.includes('/404'),
+      filter: (page) => !page.includes('/404') && !page.includes('/cam-on/'),
     }),
   ]
 });

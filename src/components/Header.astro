@@ -47,7 +47,7 @@ const current = (href: string) => (here === href ? 'page' : undefined);
   <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Mở hoặc đóng menu" />
   <div class="container bar">
     <a class="brand" href="/" aria-label={`${site.name} – Trang chủ`}>
-      <Image src={logo} alt="" width={52} height={52} loading="eager" class="brand__logo" />
+      <Image src={logo} alt="" aria-hidden="true" width={52} height={52} loading="eager" class="brand__logo" />
       <span class="brand-name">{site.name}</span>
     </a>
     <div class="actions">

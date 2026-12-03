@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "title": "Học qua trải nghiệm",
+    "text": "STEAM, Montessori và những giờ khám phá thiên nhiên giúp con học bằng đôi tay, tò mò và tự tin."
+  },
+  {
+    "title": "Tiếng Anh mỗi ngày",
+    "text": "Tiếng Anh có trong chương trình hằng ngày, lớp Quốc tế học cùng giáo viên bản ngữ."
+  },
+  {
+    "title": "Chăm sóc và dinh dưỡng",
+    "text": "Thực đơn cân bằng mỗi ngày, các con được rèn thói quen tự lập: tự xúc ăn, rửa tay, ngồi ngay ngắn."
+  }
+]

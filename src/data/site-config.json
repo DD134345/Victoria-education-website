@@ -1,27 +1,27 @@
 {
   "name": "Trường Mầm non Newton Thanh Hà",
-  "legal_name": "TODO-OWNER",
+  "legal_name": "Trường Mầm non Newton",
   "address": {
-    "street": "TODO-OWNER",
-    "ward": "TODO-OWNER",
-    "district": "TODO-OWNER",
+    "street": "Lô B2.2 - NT01, Khu đô thị Thanh Hà",
+    "ward": "Xã Bình Minh",
+    "district": "",
     "city": "Hà Nội",
     "geo": {
       "lat": 0,
       "lng": 0
     }
   },
-  "hotline": "TODO-OWNER",
+  "hotline": "086 656 92 99",
   "zalo": "TODO-OWNER",
-  "email": "TODO-OWNER",
+  "email": "newtonthanhha@gmail.com",
   "hours": {
     "start": "07:00",
     "end": "17:30"
   },
   "founded": "TODO-OWNER",
-  "parent_organization": "TODO-OWNER",
+  "parent_organization": "Hệ thống Giáo dục Victoria",
   "social": {
-    "facebook": "TODO-OWNER",
+    "facebook": "https://www.facebook.com/truongmamnonnewtonkdtthanhha",
     "instagram": "TODO-OWNER"
   }
 }

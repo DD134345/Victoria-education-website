@@ -24,16 +24,18 @@ interface Props {
   narrow?: boolean;
   /** Pink-leaning hero (notices, admissions) instead of green */
   tone?: 'green' | 'pink';
+  /** Keep this page out of search results */
+  noindex?: boolean;
 }
 
-const { title, description, lang, eyebrow, lead, noCrumbs = false, narrow = false, tone = 'green' } = Astro.props;
+const { title, description, lang, eyebrow, lead, noCrumbs = false, narrow = false, tone = 'green', noindex = false } = Astro.props;
 const crumbs = crumbsFor(Astro.url.pathname, title);
 // Optional banner photo: src/assets/photos/banners/<page>.jpg. Production shows the
 // frame only when the photo exists; dev always shows it (with the file name to add).
 const banner = bannerKey(Astro.url.pathname);
 const showBanner = !noCrumbs && (hasPhoto(banner) || import.meta.env.DEV);
 ---
-<BaseLayout title={title} description={description ?? lead} lang={lang}>
+<BaseLayout title={title} description={description ?? lead} lang={lang} noindex={noindex}>
   <header class:list={['page-hero', `page-hero--${tone}`]}>
     <svg class="page-hero__blobs" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
       <defs>

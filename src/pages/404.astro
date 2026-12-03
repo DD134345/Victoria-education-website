@@ -1,7 +1,15 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+
+// Broken-link report for the traffic monitor (PUBLIC_MONITOR_URL, https only).
+// Sends the missing path and, for internal broken links, the page that linked
+// here. No cookies, no IP, nothing about the visitor. Off when the env is unset.
+const rawMonitor = import.meta.env.PUBLIC_MONITOR_URL;
+const monitorEndpoint = typeof rawMonitor === 'string' && rawMonitor.startsWith('https://')
+  ? new URL('/api/collect-404', rawMonitor).toString()
+  : '';
 ---
-<PageLayout title="Không tìm thấy trang" description="Trang bạn tìm không tồn tại hoặc đã được chuyển." noCrumbs tone="pink"
+<PageLayout title="Không tìm thấy trang" description="Trang bạn tìm không tồn tại hoặc đã được chuyển." noCrumbs noindex tone="pink"
   lead="Trang bạn tìm không tồn tại hoặc đã được chuyển sang địa chỉ khác.">
   <div class="lost" data-reveal>
     <svg class="lost__art" viewBox="0 0 200 140" aria-hidden="true" focusable="false">
@@ -18,6 +26,20 @@ import PageLayout from '../layouts/PageLayout.astro';
     </div>
   </div>
 </PageLayout>
+
+{monitorEndpoint && (
+  <script is:inline define:vars={{ monitorEndpoint }}>
+    try {
+      var ref = '';
+      if (document.referrer) {
+        var r = new URL(document.referrer);
+        ref = r.origin === location.origin ? r.pathname : r.host;
+      }
+      var body = JSON.stringify({ path: location.pathname.slice(0, 200), ref: ref.slice(0, 200) });
+      if (navigator.sendBeacon) navigator.sendBeacon(monitorEndpoint, new Blob([body], { type: 'text/plain' }));
+    } catch (e) { /* reporting must never break the page */ }
+  </script>
+)}
 
 <style>
   .lost { display: grid; justify-items: center; gap: var(--space-8); text-align: center; }

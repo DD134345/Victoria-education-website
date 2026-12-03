@@ -9,6 +9,7 @@
 //                                    _chua-phan-loai/ and flag photos that may show children
 //   ... -- --overwrite               replace a slot that already has a photo
 //   ... -- --allow-children          import photos the vision check flagged (after you checked)
+//   ... -- --allow-duplicates        let one photo fill several slots (e.g. a banner + a gallery photo)
 //
 // Inbox = PHOTO_INBOX in website/.env, or --inbox <dir>, default website/photo-inbox/.
 // Inbox layout mirrors the slot keys (see shotlist.csv):
@@ -145,24 +146,47 @@ function cmdShotlist() {
   console.log(`[photos] ${rows.length} slot -> ${join(INBOX, SHOTLIST)}`);
 }
 
-// ---------- vision (optional, local Ollama) ----------
-const OLLAMA = process.env.OLLAMA_URL ?? 'http://localhost:11434';
-const VISION = process.env.PHOTO_VISION_MODEL ?? 'qwen2.5vl:3b';
+// ---------- vision: Omniroute OpenAI-compatible, multi-model fallback ----------
+const OMNIROUTE_URL = process.env.OMNIROUTE_URL || 'http://localhost:20128/v1';
+const OMNIROUTE_API_KEY = process.env.OMNIROUTE_API_KEY || '';
+let VISION_MODELS = (process.env.PHOTO_VISION_MODELS || 'local-vision,auto/vision,gemini/gemini-3.8-flash').split(/[, ]+/).filter(Boolean);
 async function vision(buf, slots) {
   const small = await sharp(buf).rotate().resize(768, 768, { fit: 'inside' }).jpeg({ quality: 70 }).toBuffer();
-  const prompt = `Ảnh này dùng cho website một trường mầm non. Trả lời JSON:
-{"loai": một trong ["home-hero","co-so-vat-chat","banner","giao-vien","lop-hoc","khong-phu-hop"],
- "banner_goi_y": slot banner hợp nhất nếu loai="banner" (chọn trong: ${slots.filter((s) => s.startsWith('banners/')).join(', ')}),
- "co_tre_em": true nếu thấy mặt trẻ em nhận diện được,
- "alt": mô tả ngắn bằng tiếng Việt (tối đa 15 từ), không nêu tên người}`;
-  const res = await fetch(`${OLLAMA}/api/chat`, {
-    method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ model: VISION, stream: false, format: 'json', options: { temperature: 0 },
-      messages: [{ role: 'user', content: prompt, images: [small.toString('base64')] }] }),
-    signal: AbortSignal.timeout(180_000),
-  });
-  if (!res.ok) throw new Error(`Ollama ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  return JSON.parse((await res.json()).message.content);
+  const base64 = small.toString('base64');
+  const prompt = `Ảnh này dùng cho website một trường mầm non. Trả lời JSON:\n{"loai": một trong [\"home-hero\",\"co-so-vat-chat\",\"banner\",\"giao-vien\",\"lop-hoc\",\"khong-phu-hop\"],\n \"banner_goi_y\": slot banner hợp nhất nếu loai=\"banner\" (chọn trong: ${slots.filter((s) => s.startsWith('banners/')).join(', ')}),\n \"co_tre_em\": true nếu thấy mặt trẻ em nhận diện được,\n \"alt\": mô tả ngắn bằng tiếng Việt (tối đa 15 từ), không nêu tên người}`;
+  let lastErr;
+  for (const model of VISION_MODELS) {
+    try {
+      const res = await fetch(`${OMNIROUTE_URL}/chat/completions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(OMNIROUTE_API_KEY ? { 'Authorization': `Bearer ${OMNIROUTE_API_KEY}` } : {}),
+        },
+        body: JSON.stringify({
+          model,
+          temperature: 0,
+          response_format: { type: 'json_object' },
+          messages: [
+            { role: 'user', content: [
+              { type: 'text', text: prompt },
+              { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${base64}` } }
+            ] },
+          ],
+        }),
+        signal: AbortSignal.timeout(120_000),
+      });
+      if (!res.ok) throw new Error(`OmniRoute(${model}) ${res.status}: ${(await res.text()).slice(0, 200)}`);
+      let data = await res.json();
+      let txt = data.choices?.[0]?.message?.content || '';
+      // Remove ```json ... ``` fences if present
+      txt = txt.trim().replace(/^```json/i, '').replace(/```$/, '').trim();
+      return JSON.parse(txt);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw new Error(`Vision model(s) failed: ${lastErr?.message || lastErr}`);
 }
 
 // ---------- import ----------
@@ -228,7 +252,7 @@ async function cmdImport() {
     let buf;
     try { buf = readFileSync(file); } catch (e) { r.trang_thai = 'loi'; r.ghi_chu = e.message; continue; }
     const h = sha(buf);
-    if (seen.has(h)) { r.trang_thai = 'trung'; r.ghi_chu = `Trùng ảnh với ${seen.get(h)}`; continue; }
+    if (seen.has(h) && !flag('--allow-duplicates')) { r.trang_thai = 'trung'; r.ghi_chu = `Trùng ảnh với ${seen.get(h)}`; continue; }
     seen.set(h, rel);
 
     let meta;

@@ -12,9 +12,11 @@ interface Props {
   title?: string;
   description?: string;
   lang?: 'vi' | 'en';
+  /** Force noindex (thank-you page, 404) */
+  noindex?: boolean;
 }
 
-const { title, description = DEFAULT_DESCRIPTION, lang = 'vi' } = Astro.props;
+const { title, description = DEFAULT_DESCRIPTION, lang = 'vi', noindex = false } = Astro.props;
 const canonicalURL = canonical(Astro.url.pathname, Astro.site);
 const fullTitle = pageTitle(title);
 const ogImage = new URL('/og-default.jpg', Astro.site ?? 'http://localhost:4321').toString();
@@ -42,7 +44,7 @@ if (isReal(school.parentOrganization)) org.parentOrganization = { '@type': 'Orga
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    {!isIndexable && <meta name="robots" content="noindex, nofollow" />}
+    {(!isIndexable || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={`${school.name} – Tin tức`} href="/rss.xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />

@@ -39,3 +39,18 @@ CLAUDE.md
 *.md
 !src/content/**/*.md
 !/README.md
+
+# WordPress (headless CMS) content pulled at build time by scripts/wp-sync.mjs - never commit
+src/content/*/wp/
+src/data/*/wp/
+src/assets/photos-wp/
+src/data/photos-wp.json
+src/data/site-config.wp.json
+public/wp-media/
+public/ke-hoach/wp/
+
+# Facebook source material collected for content (local reference only)
+_nguon-facebook/
+
+# WordPress import bundle (npm run wp:bundle) - local only
+wp-import/

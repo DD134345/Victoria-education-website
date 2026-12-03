@@ -21,8 +21,8 @@ const anyApproved = dataDirs.flatMap(walk)
   .filter((f) => /\.(md|json)$/.test(f) && !f.includes('__'))
   .some((f) => /approved"?\s*:\s*true/.test(readFileSync(f, 'utf8')))
   // Owner-added facility photos also count as data (they open /thu-vien/).
-  || (existsSync(join(root, 'src/assets/photos/co-so-vat-chat'))
-    && readdirSync(join(root, 'src/assets/photos/co-so-vat-chat')).some((f) => /\.(jpe?g|png|webp|avif)$/i.test(f)));
+  || ['src/assets/photos/co-so-vat-chat', 'src/assets/photos-wp/co-so-vat-chat'].some((d) => existsSync(join(root, d))
+    && readdirSync(join(root, d)).some((f) => /\.(jpe?g|png|webp|avif)$/i.test(f)));
 
 if (!anyApproved) {
   const allowed = (p) => p === 'index.html' || p === '404.html' || p === 'lien-he/index.html'

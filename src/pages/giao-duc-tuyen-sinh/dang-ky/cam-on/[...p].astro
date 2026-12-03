@@ -1,0 +1,52 @@
+---
+// Thank-you page after the admissions Google Form (checklist item 14).
+// Generated exactly when the form page is. Google Forms cannot redirect, so
+// parents reach this page from (a) the link the form page shows after the
+// iframe reloads on submit, and (b) the link the admissions team pastes into
+// the Google Form's confirmation message. Kept out of the sitemap and search.
+import PageLayout from '../../../../layouts/PageLayout.astro';
+import { onlyIf, isVisible } from '../../../../lib/nav';
+import { site, isReal, telHref } from '../../../../lib/site';
+
+export const getStaticPaths = () => onlyIf('/giao-duc-tuyen-sinh/dang-ky/cam-on/');
+
+const candidates = [
+  { href: '/giao-duc-tuyen-sinh/chuong-trinh/', label: 'Chương trình giáo dục' },
+  { href: '/giao-duc-tuyen-sinh/thuc-don/', label: 'Thực đơn tuần' },
+  { href: '/chinh-sach-hoc-phi/', label: 'Học phí' },
+  { href: '/thu-vien/', label: 'Thư viện ảnh' },
+];
+const next = [];
+for (const c of candidates) if (await isVisible(c.href)) next.push(c);
+---
+<PageLayout title="Cảm ơn phụ huynh đã đăng ký" eyebrow="Đăng ký tuyển sinh" tone="pink" noindex
+  description="Nhà trường đã nhận thông tin đăng ký tuyển sinh."
+  lead="Nhà trường đã nhận thông tin. Bộ phận tuyển sinh sẽ liên hệ để hẹn lịch tham quan trường.">
+  <div class="thanks" data-reveal>
+    <svg class="thanks__art" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <circle cx="60" cy="60" r="54" fill="#E3EBC4" />
+      <circle cx="60" cy="60" r="40" fill="#8E9C21" />
+      <path d="M42 61l12 12 24-26" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <p>Nếu chưa nhận được liên hệ, phụ huynh vui lòng gọi trực tiếp cho nhà trường{isReal(site.hotline) ? ':' : ' qua trang Liên hệ.'}</p>
+    <div class="thanks__actions">
+      {telHref && <a class="btn btn--pink" href={telHref}>Gọi {site.hotline}</a>}
+      <a class="btn btn--green" href="/">Về trang chủ</a>
+      <a class="btn btn--outline" href="/lien-he/">Liên hệ nhà trường</a>
+    </div>
+    {next.length > 0 && (
+      <nav class="thanks__next" aria-label="Tìm hiểu thêm">
+        <p>Trong lúc chờ, phụ huynh có thể xem:</p>
+        <ul role="list">{next.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      </nav>
+    )}
+  </div>
+</PageLayout>
+
+<style>
+  .thanks { display: grid; justify-items: center; gap: var(--space-6); text-align: center; max-width: 640px; margin: 0 auto; }
+  .thanks__art { width: 120px; height: 120px; }
+  .thanks__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
+  .thanks__next ul { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
+  .thanks__next a { font-weight: 700; }
+</style>
