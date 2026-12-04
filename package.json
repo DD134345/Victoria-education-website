@@ -9,11 +9,11 @@
     "dev": "astro dev",
     "wp:sync": "node scripts/wp-sync.mjs",
     "prebuild": "node scripts/wp-sync.mjs",
-    "build": "astro build && node scripts/strip-exif.mjs && node scripts/inject-csp.mjs",
+    "build": "astro build && node scripts/strip-exif.mjs && node scripts/inject-csp.mjs && node scripts/verify-pii.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "verify": "astro check && npm run build && node scripts/verify-approval.mjs && node scripts/verify-seo.mjs && node scripts/verify-libs.mjs && node scripts/verify-routes.mjs && node scripts/verify-contrast.mjs && node scripts/verify-demo.mjs && node scripts/verify-exif.mjs && node scripts/verify-alt.mjs && node scripts/verify-contact.mjs",
+    "verify": "astro check && npm run test:wp-sync && npm run build && node scripts/verify-approval.mjs && node scripts/verify-seo.mjs && node scripts/verify-libs.mjs && node scripts/verify-routes.mjs && node scripts/verify-contrast.mjs && node scripts/verify-demo.mjs && node scripts/verify-exif.mjs && node scripts/verify-alt.mjs && node scripts/verify-contact.mjs",
     "verify:approval": "node scripts/verify-approval.mjs",
     "verify:libs": "node scripts/verify-libs.mjs",
     "photos:shotlist": "node scripts/import-photos.mjs shotlist",
@@ -22,7 +22,9 @@
     "photos:classify": "node scripts/import-photos.mjs classify",
     "photos:place": "node scripts/import-photos.mjs place",
     "photos:place:apply": "node scripts/import-photos.mjs place --apply",
-    "wp:bundle": "node scripts/wp-bundle.mjs"
+    "wp:bundle": "node scripts/wp-bundle.mjs",
+    "test:wp-sync": "node --test scripts/test-wp-sync.mjs",
+    "verify:pii": "node scripts/verify-pii.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",
