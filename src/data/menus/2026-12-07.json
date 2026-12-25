@@ -1,0 +1,23 @@
+{
+  "week_start": "07/12/2026",
+  "days": [
+    {
+      "date": "10/12/2026",
+      "breakfast": "Trà xanh mật ong; Cháo trứng thịt rau củ; Nui nấu thịt bằm",
+      "lunch": "Cơm gạo ST25; Đậu lướt tẩm hành; Thịt kho tàu; Cà rốt, su su luộc; Canh rau cải nấu thịt; Thanh long",
+      "afternoon": "Sữa chua Vinamilk; Súp gà",
+      "snack": "Nước chanh leo"
+    },
+    {
+      "date": "11/12/2026",
+      "breakfast": "Trà sâm dứa; Cháo bò rau củ; Bún nấu thịt chua",
+      "lunch": "Cơm gạo ST25; Ruốc thịt vừng lạc; Cá ba sa, thịt kho tộ; Rau cải xào giá; Canh bí đỏ nấu nước hầm xương; Chuối chín",
+      "afternoon": "Sữa Yakult; Bánh khoai tây cốt dừa",
+      "snack": "Thanh long"
+    }
+  ],
+  "approved": true,
+  "approved_by": "newtonthanhha@gmail.com",
+  "approved_at": "25/12/2026 11:51",
+  "source": "fanpage"
+}

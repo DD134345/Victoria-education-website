@@ -1,0 +1,121 @@
+# Posting form for school staff (https://app.pagescms.org). Staff sign in with an emailed code,
+# no GitHub account needed. Saving commits to this branch; Cloudflare Pages then rebuilds the site.
+# Fields must match src/content.config.ts.
+media:
+  input: src/assets/news
+  output: /src/assets/news
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+settings:
+  content:
+    merge: true # keep fields that are not on the form (fb_post_id, version, ...)
+
+components:
+  approved:
+    label: Đã duyệt, hiển thị trên website
+    type: boolean
+    default: false
+    description: Chỉ bật khi bài đã được duyệt. Khi tắt, bài được lưu nháp và không hiện trên website.
+  approved_by:
+    label: Email người duyệt
+    type: string
+    description: Bắt buộc khi bật "Đã duyệt". Dùng email chung của trường vì thông tin này công khai.
+    pattern:
+      regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+      message: Nhập đúng địa chỉ email.
+
+content:
+  - name: news
+    label: Tin tức
+    type: collection
+    path: src/content/news
+    exclude: [__unapproved-fixture.md]
+    filename: '{year}-{month}-{day}-{primary}.md'
+    operations: { create: true, rename: false, delete: false }
+    view:
+      fields: [title, date, category, approved]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Tiêu đề, type: string, required: true, options: { minlength: 3, maxlength: 120 } }
+      - { name: date, label: Ngày đăng, type: date, required: true }
+      - { name: summary, label: Tóm tắt (1-2 câu), type: text, options: { maxlength: 200 } }
+      - name: category
+        label: Chuyên mục
+        type: select
+        required: true
+        default: su-kien
+        options:
+          values:
+            - { value: su-kien, label: Sự kiện }
+            - { value: hoc-tap, label: Học tập }
+            - { value: dinh-duong, label: Dinh dưỡng }
+            - { value: tuyen-sinh, label: Tuyển sinh }
+      - name: cover
+        label: Ảnh đại diện
+        type: image
+        description: Chỉ thêm ảnh khi phụ huynh đã đồng ý, và phải bật mục xác nhận bên dưới. Nếu không, website sẽ không cập nhật được.
+      - { name: cover_alt, label: Mô tả ảnh, type: string, description: 'Ví dụ: Các bé lớp C1 làm mô hình ruộng muối', options: { maxlength: 120 } }
+      - { name: photos_consent_checked, label: Đã kiểm tra phụ huynh đồng ý cho đăng ảnh, type: boolean, default: false }
+      - name: body
+        label: Nội dung
+        type: rich-text
+        required: true
+        description: Dán nội dung từ Facebook vào đây. Chỉ dùng chữ, ảnh đặt ở mục Ảnh đại diện.
+        options: { format: markdown, media: false }
+      - name: fb_url
+        label: Link bài Facebook
+        type: string
+        pattern:
+          regex: '^https?://\S+$'
+          message: Link phải bắt đầu bằng https://
+      - { name: approved_by, component: approved_by }
+      - { name: approved, component: approved }
+
+  - name: notices
+    label: Thông báo
+    type: collection
+    path: src/content/notices
+    filename: '{year}-{month}-{day}-{primary}.md'
+    operations: { create: true, rename: false, delete: false }
+    view:
+      fields: [title, date, approved]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Tiêu đề, type: string, required: true, options: { minlength: 3, maxlength: 120 } }
+      - { name: date, label: Ngày đăng, type: date, required: true }
+      - { name: valid_until, label: Hiệu lực đến ngày, type: date, default: '' }
+      - { name: summary, label: Tóm tắt, type: text, options: { maxlength: 200 } }
+      - { name: body, label: Nội dung, type: rich-text, required: true, options: { format: markdown, media: false } }
+      - { name: approved_by, component: approved_by }
+      - { name: approved, component: approved }
+
+  - name: menus
+    label: Thực đơn tuần
+    type: collection
+    path: src/data/menus
+    format: json
+    filename: '{year}-{month}-{day}-{hour}{minute}.json'
+    operations: { create: true, rename: false, delete: false }
+    view:
+      fields: [week_start, approved]
+      primary: week_start
+    fields:
+      - { name: week_start, label: Tuần bắt đầu (thứ Hai), type: date, required: true, options: { format: dd/MM/yyyy } }
+      - name: days
+        label: Các ngày
+        type: object
+        required: true
+        list: { min: 1, max: 6 }
+        fields:
+          - { name: date, label: Ngày, type: date, required: true, options: { format: dd/MM/yyyy } }
+          - { name: breakfast, label: Bữa sáng, type: text, required: true }
+          - { name: lunch, label: Bữa trưa, type: text, required: true }
+          - { name: afternoon, label: Bữa chiều, type: text, required: true }
+          - { name: snack, label: Phụ bữa, type: text }
+      - { name: approved_by, component: approved_by }
+      - { name: approved, component: approved }
