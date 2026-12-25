@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "25/12/2026 14:30"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-12-09-khoi-c-nguoi-lam-vuon-1.jpg
+cover_alt: "Hai bé nhặt trứng ở góc chuồng gà vui vẻ"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-12-09-khoi-c-nguoi-lam-vuon-2.jpg
+    alt: "Một bé gái bên giỏ rau củ ở nông trại rau"
+  - src: /src/assets/news/2026-12-09-khoi-c-nguoi-lam-vuon-3.jpg
+    alt: "Một bé trai tập vắt sữa bò mô hình"
 ---
 
 Một buổi sáng tràn ngập tiếng cười đã diễn ra trong sự kiện của các bạn nhỏ **khối C**. Các con hóa thân thành những **bác làm vườn nhí** và khám phá cuộc sống lao động qua 5 khu vực trải nghiệm:

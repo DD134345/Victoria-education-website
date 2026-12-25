@@ -9,6 +9,12 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "16/11/2026 15:55"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-11-04-steam-in-bong-con-vat-1.jpg
+cover_alt: "Cô giáo và lớp B2 trong giờ in bóng con vật từ bột mì"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-11-04-steam-in-bong-con-vat-2.jpg
+    alt: "Một bé gái bên bàn mô hình con vật và bột mì"
 ---
 
 Với chủ đề **“In bóng con vật từ bột mì”**, các bạn nhỏ lớp Mẫu giáo nhỡ B2 tìm hiểu hình dáng các con vật, quan sát dấu in rồi tự tay thực hiện.

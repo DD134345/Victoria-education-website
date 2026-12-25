@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "16/11/2026 15:55"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-11-11-ra-soat-chat-luong-mau-giao-lon-1.jpg
+cover_alt: "Các bé Mẫu giáo lớn giơ bảng con trong lớp"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-11-11-ra-soat-chat-luong-mau-giao-lon-2.jpg
+    alt: "Một bé gái tập tô chữ"
+  - src: /src/assets/news/2026-11-11-ra-soat-chat-luong-mau-giao-lon-3.jpg
+    alt: "Các bé làm bài tập theo nhóm"
 ---
 
 Ngày **11/11/2026**, Trường Mầm non Newton tổ chức rà soát chất lượng giảng dạy tại khối Mẫu giáo lớn, với sự tham gia của:

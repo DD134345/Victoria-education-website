@@ -9,6 +9,12 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "03/12/2026 20:20"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-11-23-english-time-ms-sunny-a1-1.jpg
+cover_alt: "Cô Sunny và lớp A1 trong giờ tiếng Anh"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-11-23-english-time-ms-sunny-a1-2.jpg
+    alt: "Các bé A1 đứng chơi trò chơi cùng cô Sunny"
 ---
 
 Giờ học tiếng Anh của lớp Mẫu giáo lớn **A1** cùng **Ms Sunny** xoay quanh 3 nội dung:

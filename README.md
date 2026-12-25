@@ -17,6 +17,10 @@ through n8n with a human approval step.
 - News entries carry an `approved` flag: unapproved entries never reach the built site
 - Sitemap, RSS feed, security headers and redirects for Cloudflare Pages
 
+## Festive themes
+
+A news post with `theme: giang-sinh` or `theme: tet` (field "Giao diện lễ hội" in the posting form) gets that festival's scene, colours and animations. Themes live in `src/lib/themes.ts`, `src/styles/festive.css` and `src/components/festive/`; `scripts/verify-form.mjs` keeps the form choices in step. Posts without a cover can show an existing school photo through `library_photo`, captioned as an archive photo.
+
 ## Quality checks
 
 `npm run verify` builds the site and runs checks for:

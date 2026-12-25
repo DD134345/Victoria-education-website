@@ -1,0 +1,47 @@
+---
+// Falling: snow (Christmas) or peach petals (Tet) drifting down the page header.
+// Positions are fixed numbers, so every build is identical. With reduced motion the
+// flakes simply hang where they are. Decorative.
+import type { ThemeKey } from '../../lib/themes';
+interface Props { theme: ThemeKey }
+const { theme } = Astro.props;
+const count = theme === 'giang-sinh' ? 34 : 18;
+const flakes = Array.from({ length: count }, (_, i) => {
+  const a = (i * 0.61803) % 1;
+  const b = (i * 0.75488 + 0.2) % 1;
+  const near = i % 3 === 0;
+  return {
+    left: (a * 100).toFixed(1),
+    top: (b * 78).toFixed(1),
+    size: theme === 'giang-sinh' ? (near ? 10 : 5) : near ? 17 : 12,
+    time: ((near ? 9 : 15) + (i % 5)).toFixed(0),
+    delay: (-b * 16).toFixed(1),
+  };
+});
+---
+<div class:list={['falling', `falling--${theme}`]} aria-hidden="true">
+  {flakes.map((f) => <i style={`left:${f.left}%;top:${f.top}%;width:${f.size}px;--t:${f.time}s;--d:${f.delay}s`}></i>)}
+</div>
+
+<style>
+  .falling { position: absolute; inset: 0; container-type: size; overflow: hidden; pointer-events: none; }
+  i { position: absolute; aspect-ratio: 1; border-radius: 50%; background: #fff; }
+  .falling--tet i { background: #ff8fa0; border-radius: 80% 0 80% 20%; }
+  @media (prefers-reduced-motion: no-preference) {
+    i { top: 0 !important; animation: fall var(--t) linear var(--d) infinite; }
+    .falling--tet i { animation-name: flutter; }
+  }
+  /* cqh = the header's own height, so nothing is animated beyond it. */
+  @keyframes fall {
+    from { transform: translate(0, -5cqh); }
+    50% { transform: translate(18px, 50cqh); }
+    to { transform: translate(-8px, 104cqh); }
+  }
+  @keyframes flutter {
+    from { transform: translate(0, -6cqh) rotate(0); }
+    25% { transform: translate(34px, 22cqh) rotate(110deg); }
+    50% { transform: translate(-6px, 50cqh) rotate(190deg); }
+    75% { transform: translate(30px, 77cqh) rotate(310deg); }
+    to { transform: translate(-10px, 105cqh) rotate(420deg); }
+  }
+</style>

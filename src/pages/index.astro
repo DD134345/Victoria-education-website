@@ -64,6 +64,8 @@ const news = [...allNews]
       category: entry.data.category,
       cover: entry.data.cover,
       cover_alt: entry.data.cover_alt,
+      library_photo: entry.data.library_photo,
+      theme: entry.data.theme,
       slug: slugify(entry.data.title) || entry.id.replace(/\.md$/, ''),
     },
   }));

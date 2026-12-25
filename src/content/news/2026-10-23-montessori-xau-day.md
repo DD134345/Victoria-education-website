@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "16/11/2026 15:55"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-10-23-montessori-xau-day-1.jpg
+cover_alt: "Các bé lớp C1 ngồi thành vòng xâu dây trên sân cỏ"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-10-23-montessori-xau-day-2.jpg
+    alt: "Một bé trai xâu dây theo hình trên bìa xanh"
+  - src: /src/assets/news/2026-10-23-montessori-xau-day-3.jpg
+    alt: "Các bé giúp nhau xâu dây"
 ---
 
 Với các bạn nhỏ lớp C1 (3 – 4 tuổi), giờ học Montessori với kỹ năng xâu dây là dịp để vừa khám phá, vừa rèn luyện qua trải nghiệm trực tiếp.

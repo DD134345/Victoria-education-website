@@ -9,6 +9,16 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "16/11/2026 20:00"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-09-23-hoi-trai-trang-tron-trung-thu-2026-1.jpg
+cover_alt: "Mâm cỗ Trung thu với đèn ông sao, trái cây và bánh kẹo"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-09-23-hoi-trai-trang-tron-trung-thu-2026-2.jpg
+    alt: "Lân vàng múa trên sân khấu Đêm hội Trăng rằm"
+  - src: /src/assets/news/2026-09-23-hoi-trai-trang-tron-trung-thu-2026-3.jpg
+    alt: "Hai bé chụp ảnh cùng chú Tễu"
+  - src: /src/assets/news/2026-09-23-hoi-trai-trang-tron-trung-thu-2026-4.jpg
+    alt: "Mâm cỗ trông trăng tạo hình từ trái cây"
 ---
 
 Chiều **thứ Tư, 23/09/2026** (15h – 18h), khuôn viên Trường Mầm non Newton rộn ràng với **Hội trại Trăng tròn**.

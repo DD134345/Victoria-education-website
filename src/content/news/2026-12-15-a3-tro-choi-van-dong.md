@@ -9,6 +9,12 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "25/12/2026 14:30"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-12-15-a3-tro-choi-van-dong-1.jpg
+cover_alt: "Cô giáo và các bé A3 chơi trò chơi vận động trên sân cỏ"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-12-15-a3-tro-choi-van-dong-2.jpg
+    alt: "Các bé nhặt bóng trong vòng tròn"
 ---
 
 Những giờ hoạt động ngoài trời luôn mang đến cho các bạn nhỏ lớp **A3** những trải nghiệm thú vị, giúp các con rèn luyện thể chất, phát triển kỹ năng vận động và hình thành những phẩm chất tích cực.

@@ -9,6 +9,12 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "03/12/2026 20:20"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-11-16-a1-chao-mung-ngay-nha-giao-1.jpg
+cover_alt: "Lớp A1 ngồi thành vòng, giơ tay cười tươi trên sân cỏ"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-11-16-a1-chao-mung-ngay-nha-giao-2.jpg
+    alt: "Hai bé khoe bức tranh vẽ tặng cô giáo"
 ---
 
 Hướng tới Ngày Nhà giáo Việt Nam 20/11, lớp Mẫu giáo lớn **A1** có hoạt động với chủ đề **"Chào mừng ngày Nhà giáo Việt Nam 20/11"**.

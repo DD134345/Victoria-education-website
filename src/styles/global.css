@@ -5,6 +5,7 @@
 @import '@fontsource/be-vietnam-pro/600.css';
 @import '@fontsource/paytone-one/400.css';
 @import './tokens.css';
+@import './festive.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 

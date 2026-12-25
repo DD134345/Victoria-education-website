@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "16/11/2026 15:55"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-10-27-lop-quoc-te-sun-lam-nem-cuon-1.jpg
+cover_alt: "Thầy Martin cùng các bé lớp Sun làm nem cuốn"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-10-27-lop-quoc-te-sun-lam-nem-cuon-2.jpg
+    alt: "Đĩa nem cuốn đã hoàn thành"
+  - src: /src/assets/news/2026-10-27-lop-quoc-te-sun-lam-nem-cuon-3.jpg
+    alt: "Bàn nguyên liệu có gắn tên tiếng Anh"
 ---
 
 Trong hoạt động **“Making Vietnamese Spring Rolls”**, các bạn nhỏ lớp Quốc tế Sun cùng thầy Martin, giáo viên tiếng Anh bản ngữ của Newton, chọn nguyên liệu, sắp xếp rau củ và cuốn bánh tráng.

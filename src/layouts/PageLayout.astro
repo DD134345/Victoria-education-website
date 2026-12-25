@@ -7,6 +7,9 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { crumbsFor } from '../lib/nav';
 import PhotoFrame from '../components/PhotoFrame.astro';
 import { bannerKey, hasPhoto } from '../lib/photos';
+import SchoolScene from '../components/festive/SchoolScene.astro';
+import Falling from '../components/festive/Falling.astro';
+import type { ThemeKey } from '../lib/themes';
 
 interface Props {
   title: string;
@@ -22,32 +25,50 @@ interface Props {
   tone?: 'green' | 'pink';
   /** Keep this page out of search results */
   noindex?: boolean;
+  /** Festive dress for this page (news posts) */
+  theme?: ThemeKey;
+  /** view-transition-name shared with the small scene in the news list */
+  sceneName?: string;
 }
 
-const { title, description, lang, lead, noCrumbs = false, narrow = false, tone = 'green', noindex = false } = Astro.props;
+const { title, description, lang, lead, noCrumbs = false, narrow = false, tone = 'green', noindex = false, theme, sceneName } = Astro.props;
 const crumbs = crumbsFor(Astro.url.pathname, title);
 // Optional banner photo: src/assets/photos/banners/<page>.jpg. Production shows the
 // frame only when the photo exists; dev always shows it (with the file name to add).
 const banner = bannerKey(Astro.url.pathname);
-const showBanner = !noCrumbs && (hasPhoto(banner) || import.meta.env.DEV);
+const showBanner = !noCrumbs && !theme && (hasPhoto(banner) || import.meta.env.DEV);
 ---
 <BaseLayout title={title} description={description ?? lead} lang={lang} noindex={noindex}>
-  <header class:list={['page-hero', `page-hero--${tone}`, { 'page-hero--photo': showBanner }]}>
+  <header class:list={['page-hero', `page-hero--${tone}`, { 'page-hero--photo': showBanner, 'page-hero--festive': theme }]} data-theme={theme}>
+    {theme && <Falling theme={theme} />}
     <div class="container page-hero__inner">
       <div class="page-hero__text">
         {!noCrumbs && <Breadcrumbs items={crumbs} current={title} />}
         <h1 class="page-hero__title">{title}</h1>
         {lead && <p class="page-hero__lead">{lead}</p>}
       </div>
+      {theme && (
+        <div class="page-hero__scene"><SchoolScene theme={theme} style={sceneName && `view-transition-name: ${sceneName}`} /></div>
+      )}
       {showBanner && (
         <div class="page-hero__photo"><PhotoFrame photoKey={banner} alt={title} ratio="3 / 2" sizes="(min-width: 900px) 52vw, 100vw" eager /></div>
       )}
     </div>
+    {theme && <button class="page-hero__motion" type="button" aria-pressed="false" data-motion>Dừng hiệu ứng</button>}
   </header>
-  <main class:list={['container', 'page-body', { 'page-body--narrow': narrow }]}>
+  <main class:list={['container', 'page-body', { 'page-body--narrow': narrow }]} data-theme={theme}>
     <slot />
   </main>
 </BaseLayout>
+
+<script>
+  // Festive pages keep moving, so visitors can stop them (WCAG 2.2.2).
+  const btn = document.querySelector<HTMLButtonElement>('[data-motion]');
+  btn?.addEventListener('click', () => {
+    const paused = document.documentElement.classList.toggle('motion-paused');
+    btn.setAttribute('aria-pressed', String(paused));
+  });
+</script>
 
 <style>
   .page-hero { background: var(--brand-soft); }
@@ -71,4 +92,32 @@ const showBanner = !noCrumbs && (hasPhoto(banner) || import.meta.env.DEV);
     .page-hero__photo { margin: var(--space-10) 0 -4rem; }
     .page-hero--photo + .page-body { padding-top: 7.5rem; }
   }
+
+  /* Festive header: the dressed school stands on a ground line that runs the full width. */
+  .page-hero--festive {
+    --scene: min(100vw - 2rem, 36rem);
+    --ground: calc(var(--scene) * 0.079);
+    position: relative;
+    background: var(--festive-field);
+  }
+  .page-hero--festive::after { content: ''; position: absolute; inset: auto 0 0; height: var(--ground); background: var(--festive-ground); }
+  .page-hero--festive .page-hero__inner { position: relative; z-index: 1; gap: 0; }
+  .page-hero--festive .page-hero__title { color: var(--festive-title); }
+  .page-hero--festive .page-hero__text { --muted: var(--festive-text); --ink: var(--festive-title); --brand: var(--festive-title); --apple: var(--festive-text); padding-bottom: var(--space-4); }
+  .page-hero--festive + .page-body { padding-top: var(--space-8); }
+  .page-hero__scene { width: var(--scene); margin-inline: auto; }
+  .page-hero__motion {
+    position: absolute; z-index: 2; right: var(--space-4); top: var(--space-2);
+    min-height: 44px; padding: 0 var(--space-3); border: 0; background: none; cursor: pointer;
+    font: 500 var(--text-sm) / 1 var(--font-body); color: var(--festive-text); text-decoration: underline; text-underline-offset: 0.25em;
+  }
+  .page-hero__motion[aria-pressed='true'] { font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .page-hero__motion { display: none; } }
+  @media (min-width: 900px) {
+    .page-hero--festive { --scene: min(54vw, 44rem); }
+    .page-hero--festive .page-hero__inner { grid-template-columns: minmax(0, 1fr) var(--scene); gap: var(--space-8); }
+    .page-hero--festive .page-hero__text { align-self: center; padding-bottom: calc(var(--ground) + var(--space-8)); }
+    .page-hero__scene { align-self: end; padding-top: var(--space-6); }
+  }
+  @media (min-width: 900px) and (max-width: 1199px) { .page-hero--festive { --scene: 48vw; } .page-hero--festive .page-hero__title { font-size: var(--text-2xl); } }
 </style>

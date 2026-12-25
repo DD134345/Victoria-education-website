@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "03/12/2026 20:20"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-11-25-c4-nhat-rau-muong-1.jpg
+cover_alt: "Cô giáo và các bé C4 nhặt rau muống quanh bàn"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-11-25-c4-nhat-rau-muong-2.jpg
+    alt: "Các bé đội mũ đầu bếp nhặt rau"
+  - src: /src/assets/news/2026-11-25-c4-nhat-rau-muong-3.jpg
+    alt: "Một bé gái cầm ngọn rau muống"
 ---
 
 Các em bé lớp Mẫu giáo bé **C4** (3 - 4 tuổi) tham gia hoạt động kỹ năng sống **"Nhặt rau muống"**.

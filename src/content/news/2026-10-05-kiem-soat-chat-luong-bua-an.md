@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "16/11/2026 20:00"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-10-05-kiem-soat-chat-luong-bua-an-1.jpg
+cover_alt: "Tổ bếp và cô giáo bên các khay suất ăn mẫu"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-10-05-kiem-soat-chat-luong-bua-an-2.jpg
+    alt: "Các suất ăn trưa với cơm, thịt, rau và trái cây"
+  - src: /src/assets/news/2026-10-05-kiem-soat-chat-luong-bua-an-3.jpg
+    alt: "Thực phẩm tươi được định lượng trên khay"
 ---
 
 Sau khi Hệ thống Giáo dục Victoria tiếp nhận nhà trường, Trường Mầm non Newton triển khai kiểm soát chất lượng bữa ăn học đường, áp dụng từ **05/10/2026**.

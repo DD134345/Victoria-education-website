@@ -1,0 +1,193 @@
+---
+// SchoolScene: Newton's own building and gate, drawn flat and dressed for a festival,
+// the way the school hangs a garland on the gate for real. Decorative (aria-hidden).
+// `still` draws the finished scene without motion (small version in news lists).
+import type { ThemeKey } from '../../lib/themes';
+
+interface Props { theme: ThemeKey; still?: boolean; class?: string; style?: string }
+const { theme, still = false, class: extra, style } = Astro.props;
+const xmas = theme === 'giang-sinh';
+
+// Windows: three floors, three bays, three openings each.
+const bays = [{ x: 150, w: 34, gap: 45 }, { x: 314, w: 40, gap: 49 }, { x: 494, w: 34, gap: 45 }];
+const windows = [166, 246, 326].flatMap((y, floor) =>
+  bays.flatMap((b, bay) => [0, 1, 2].map((i) => ({
+    x: b.x + i * b.gap, y, w: b.w, delay: (0.25 + ((floor * 5 + bay * 7 + i * 4) % 11) * 0.13).toFixed(2),
+  }))),
+);
+
+// Evenly spaced points along the gate, for the garland.
+const gate: [number, number][] = [[186, 432], [186, 231], [380, 185], [574, 231], [574, 432]];
+const garland: { x: number; y: number }[] = [];
+let carry = 0;
+for (let s = 0; s < gate.length - 1; s++) {
+  const [[x1, y1], [x2, y2]] = [gate[s], gate[s + 1]];
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  for (; carry <= len; carry += 15.5) garland.push({ x: +(x1 + ((x2 - x1) * carry) / len).toFixed(1), y: +(y1 + ((y2 - y1) * carry) / len).toFixed(1) });
+  carry -= len;
+}
+const bulbs = ['#ffd34d', '#ff5a5a', '#ffffff', '#ff5a5a'];
+const petals = [0, 72, 144, 216, 288];
+const blossoms = [[74, 318, 1], [38, 338, 0.9], [104, 336, 0.85], [56, 292, 0.8], [96, 296, 1.05], [28, 306, 0.75], [120, 310, 0.75], [76, 268, 0.85], [48, 362, 0.7], [108, 366, 0.7]];
+const kumquats = [[652, 268], [636, 296], [668, 300], [650, 322], [622, 332], [682, 334], [660, 350], [634, 360], [612, 372], [692, 370], [674, 384], [648, 386], [626, 392]];
+const baubles = [[652, 262, 1], [638, 296, 0], [668, 304, 2], [622, 342, 2], [654, 338, 1], [686, 350, 0], [608, 392, 1], [640, 388, 0], [672, 396, 2], [700, 398, 1]];
+---
+<svg class:list={['scene', `scene--${theme}`, { 'scene--still': still }, extra]} style={style} viewBox="0 0 760 500" aria-hidden="true" focusable="false">
+  <!-- school building -->
+  <g class="wall">
+    <path d="M70 440V184l30-16 30 16v256Z" class="wing" /><path d="M630 440V184l30-16 30 16v256Z" class="wing" />
+    <path d="M130 440V146l80-30 80 30v294Z" /><path d="M470 440V146l80-30 80 30v294Z" />
+    <path d="M290 440V126l90-36 90 36v314Z" />
+  </g>
+  <path class="roof" d="M124 148l86-33 80 31M470 146l80-31 86 33M284 128l96-39 96 39" />
+  <path class="pillar" d="M124 146h14v294h-14ZM282 128h16v312h-16ZM462 128h16v312h-16ZM622 146h14v294h-14Z" />
+  {windows.map((w) => <rect class="win" x={w.x} y={w.y} width={w.w} height="46" rx="2" style={`--d:${w.delay}s`} />)}
+  <path class="rail" d="M138 214h144M298 214h164M478 214h144M138 294h144M298 294h164M478 294h144" />
+  <path class="post" d="M250 122V66M330 104V66M430 104V66M510 122V66" />
+  <text class="sign" x="380" y="66" text-anchor="middle">TRƯỜNG MẦM NON NEWTON</text>
+
+  {xmas && <path fill="#fff" d="M122 150l88-37 82 33-2 6q-10 6-18-1t-20-4-18-6-26-6q-18 4-26 10t-24 6-20 7-14 0ZM468 146l82-33 88 37-2 7q-8 5-16 0t-20-7-24-6-26-10q-14 0-26 6t-18 6-20 4-18 1ZM280 130l100-43 100 43-2 6q-10 6-20-1t-24-6-24-10-30-9q-20 4-30 9t-24 10-24 6-22 3Z" />}
+
+  <!-- the gate, with its garland -->
+  <path class="gate" d="M168 440V216l212-52 212 52v224h-36V245L380 202 204 245v195Z" />
+  {xmas ? (
+    <>
+      <path d={`M${gate.map((p) => p.join(' ')).join('L')}`} fill="none" stroke="#1f6b3f" stroke-width="17" stroke-linejoin="round" stroke-dasharray="7 3" />
+      {garland.map((p, i) => <circle class="bulb" cx={p.x + (i % 2 ? 3 : -3)} cy={p.y + (i % 2 ? -3 : 3)} r="5" fill={bulbs[i % 4]} style={`--d:${((i % 4) * 0.6).toFixed(1)}s`} />)}
+      <path d="M380 192c-12-14-30-13-30-1s18 13 30 1c12 12 30 13 30 1s-18-13-30-1Zm0 0-14 30 12-7 2-14 4 14 12 7Z" fill="#d8313b" />
+    </>
+  ) : (
+    <>
+      {garland.map((p, i) => i % 2 === 0 && (
+        <g transform={`translate(${p.x} ${p.y}) rotate(${i * 23})`}>
+          {petals.map((a) => <ellipse cy="-6" rx="4.6" ry="5.6" transform={`rotate(${a})`} fill={i % 4 ? '#ff8fa0' : '#ffb9c2'} />)}
+          <circle r="2.8" fill="#ffe08a" />
+        </g>
+      ))}
+      {[[246, 246], [514, 246]].map(([x, y], i) => (
+        <g class="lantern" style={`--d:${-i * 1.4}s`}>
+          <path d={`M${x} ${y - 16}v18`} stroke="#8f1018" stroke-width="2.5" />
+          <rect x={x - 9} y={y} width="18" height="6" rx="2" fill="#f2b705" />
+          <ellipse cx={x} cy={y + 24} rx="24" ry="19" fill="#d5202b" />
+          <path d={`M${x} ${y + 5}v38M${x - 10} ${y + 7}q-9 17 0 34M${x + 10} ${y + 7}q9 17 0 34`} fill="none" stroke="#f2b705" stroke-width="1.6" />
+          <rect x={x - 9} y={y + 42} width="18" height="6" rx="2" fill="#f2b705" />
+          <path d={`M${x - 5} ${y + 48}v16M${x} ${y + 48}v20M${x + 5} ${y + 48}v16`} stroke="#d5202b" stroke-width="2.5" />
+        </g>
+      ))}
+    </>
+  )}
+
+  <path class="ground" d={xmas ? 'M0 446Q90 428 190 440T400 440 600 438 760 446V500H0Z' : 'M0 440H760V500H0Z'} />
+
+  {xmas ? (
+    <>
+      <!-- pine tree -->
+      <path d="M643 412h18v36h-18Z" fill="#6b4226" />
+      <path d="M652 228l38 62h-18l34 54h-20l34 66H584l34-66h-20l34-54h-18Z" fill="#2c8c52" />
+      <path d="M652 228l38 62h-18l34 54h-20l34 66H652Z" fill="#23774a" />
+      {baubles.map(([x, y, c], i) => <circle class="bulb" cx={x} cy={y} r="6.5" fill={['#ffd34d', '#ff5a5a', '#ffffff'][c]} style={`--d:${((i % 4) * 0.6).toFixed(1)}s`} />)}
+      <path class="star" d="M652 204l6.500 14.500 15.500 1.500-11.700 10.400 3.400 15.300-13.700-8-13.700 8 3.400-15.300-11.700-10.400 15.500-1.500Z" fill="#ffd34d" />
+      <!-- presents -->
+      <path d="M586 418h34v32h-34Z" fill="#ff5a5a" /><path d="M599 418h8v32h-8Z" fill="#fff" />
+      <path d="M690 424h30v26h-30Z" fill="#ffd34d" /><path d="M701 424h7v26h-7Z" fill="#d8313b" />
+      <!-- snowman -->
+      <circle cx="82" cy="418" r="34" fill="#fff" /><circle cx="82" cy="366" r="24" fill="#fff" />
+      <path d="M60 380q22 14 44 0l3 9q-10 7-18 8l5 24-13 1-3-23q-12-1-21-9Z" fill="#d8313b" />
+      <path d="M62 348q20-10 40 0l-3-26q-17-6-34 0Z" fill="#23774a" /><path d="M54 350q28-14 56 0" fill="none" stroke="#23774a" stroke-width="6" stroke-linecap="round" />
+      <circle cx="75" cy="362" r="3" fill="#1f2614" /><circle cx="91" cy="362" r="3" fill="#1f2614" /><path d="M83 367l20 5-20 4Z" fill="#ff8a3d" />
+      <!-- Santa at the gate -->
+      <g class="guest">
+        <path d="M424 356q40-4 42 42t-24 48h-34Z" fill="#a86a3c" /><path d="M420 360l16-14 10 14Z" fill="#8d552d" />
+        <path d="M346 446q-4-70 34-76 38 6 34 76Z" fill="#d8313b" />
+        <path d="M344 436h72v12h-72Z" fill="#fff" /><path d="M347 408h66v10h-66Z" fill="#1f2614" /><rect x="372" y="405" width="16" height="16" rx="3" fill="#ffd34d" />
+        <path d="M404 380q26 4 26-14" fill="none" stroke="#d8313b" stroke-width="15" stroke-linecap="round" /><circle cx="430" cy="360" r="8.500" fill="#fff" />
+        <g class="wave"><path d="M354 382q-24-6-26-32" fill="none" stroke="#d8313b" stroke-width="15" stroke-linecap="round" /><circle cx="327" cy="343" r="9.500" fill="#fff" /></g>
+        <circle cx="380" cy="346" r="22" fill="#f6c9a8" />
+        <path d="M356 346q2 44 24 44t24-44q-8 10-24 8-16 2-24-8Z" fill="#fff" />
+        <path d="M371 354q9 7 18 0" fill="none" stroke="#a3212c" stroke-width="2.500" stroke-linecap="round" />
+        <circle cx="372" cy="342" r="2.600" fill="#1f2614" /><circle cx="388" cy="342" r="2.600" fill="#1f2614" /><circle cx="380" cy="348" r="3.600" fill="#ee9b7d" />
+        <path d="M357 334q4-34 30-32 22 2 28 26-10-8-14-4l3 10Z" fill="#d8313b" /><rect x="354" y="328" width="52" height="11" rx="5.500" fill="#fff" /><circle cx="415" cy="331" r="7" fill="#fff" />
+      </g>
+    </>
+  ) : (
+    <>
+      <!-- peach blossom tree -->
+      <path d="M76 412q-4-38 4-62M78 384q-24-14-38-44M80 366q18-14 24-40M78 352q-8-30-2-76M54 356q-18-20-24-44" fill="none" stroke="#6b3b26" stroke-width="7" stroke-linecap="round" />
+      {blossoms.map(([x, y, s], i) => (
+        <g transform={`translate(${x} ${y}) rotate(${i * 31}) scale(${s * 1.9})`}>
+          {petals.map((a) => <ellipse cy="-6" rx="4.8" ry="5.800" transform={`rotate(${a})`} fill={i % 3 ? '#ff7f95' : '#ffb3bf'} />)}
+          <circle r="2.600" fill="#ffe9a8" />
+        </g>
+      ))}
+      <path d="M44 408h66l-8 44H52Z" fill="#1f7a8c" /><path d="M40 402h74v11H40Z" fill="#2a95a8" />
+      <!-- kumquat tree -->
+      <path d="M652 236q36 44 56 158-56 22-112 0 20-114 56-158Z" fill="#2f8a43" /><path d="M652 236q36 44 56 158-28 11-56 11Z" fill="#26763a" />
+      {kumquats.map(([x, y]) => <circle cx={x} cy={y} r="8" fill="#ff9a1f" />)}
+      <path d="M616 410h72l-9 42h-54Z" fill="#8f1018" /><path d="M612 402h80v11h-80Z" fill="#b5161f" />
+      <!-- banh chung -->
+      {[[556, 422], [566, 396]].map(([x, y]) => (
+        <g><rect x={x} y={y} width="40" height="27" rx="4" fill="#3f8f3a" /><path d={`M${x + 13} ${y}v27M${x + 27} ${y}v27M${x} ${y + 9}h40M${x} ${y + 18}h40`} stroke="#e9dfa6" stroke-width="2" /></g>
+      ))}
+      <!-- lion dance at the gate -->
+      <g class="guest">
+        <path d="M424 384q46-4 48 60h-18l-6-20-12 22h-20Z" fill="#f2b705" /><path d="M426 392q26 2 34 22M424 410q18 2 26 16" fill="none" stroke="#d5202b" stroke-width="6" />
+        <path d="M344 416h20v30h-20ZM396 416h20v30h-20Z" fill="#d5202b" /><path d="M340 440h28v9h-28ZM392 440h28v9h-28Z" fill="#fff" />
+        <path d="M318 372q-6-56 62-58 68 2 62 58 0 40-62 42-62-2-62-42Z" fill="#d5202b" />
+        <path d="M318 356l-14-22 26 6ZM442 356l14-22-26 6Z" fill="#f2b705" />
+        <path d="M322 344q8-34 58-34t58 34q-8-10-18-6-8-12-20-6-10-10-20-2-10-8-20 2-12-6-20 6-10-4-18 6Z" fill="#fff" />
+        <path d="M380 318l-8-24h16Z" fill="#f2b705" /><circle cx="380" cy="292" r="8" fill="#ff7f95" />
+        <ellipse cx="354" cy="358" rx="16" ry="14" fill="#fff" /><ellipse cx="406" cy="358" rx="16" ry="14" fill="#fff" />
+        <circle cx="357" cy="359" r="7" fill="#1f2614" /><circle cx="403" cy="359" r="7" fill="#1f2614" />
+        <path class="lid" d="M337 344q17-13 34 4M389 348q17-17 34-4" fill="none" stroke="#f2b705" stroke-width="7" stroke-linecap="round" />
+        <ellipse cx="380" cy="375" rx="11" ry="7.500" fill="#f2b705" />
+        <g class="jaw"><path d="M338 386q42 14 84 0 2 32-42 34-44-2-42-34Z" fill="#7a0d14" /><path d="M362 402q18 10 36 0l-3 12q-15 6-30 0Z" fill="#ff7f95" /><path d="M334 402q6 24 46 25t46-25l4 9q-8 27-50 27t-50-27Z" fill="#fff" /></g>
+        <path d="M334 384q46 16 92 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" />
+      </g>
+    </>
+  )}
+</svg>
+
+<style>
+  .scene { display: block; width: 100%; height: auto; overflow: visible; }
+  .scene--giang-sinh { --wall: #8fbccb; --wing: #6fae78; --roof: #5d95ab; --pillar: #5d95ab; --win: #ffd766; --dark: #315a68; --rail: #d9eaf0; --gate: #6fae5a; --sign: #ff6b6b; --ground: #fff; }
+  .scene--tet { --wall: #fffaf0; --wing: #a9d27c; --roof: #58a7d6; --pillar: #6fb9e3; --win: #9fcbdc; --dark: #9fcbdc; --rail: #d8c9a8; --gate: #8cc152; --sign: #b5161f; --ground: #b5161f; }
+  .wall { fill: var(--wall); }
+  .wing { fill: var(--wing); }
+  .roof { fill: none; stroke: var(--roof); stroke-width: 9; stroke-linejoin: round; }
+  .pillar { fill: var(--pillar); }
+  .win { fill: var(--win); }
+  .rail { stroke: var(--rail); stroke-width: 7; }
+  .post { stroke: var(--roof); stroke-width: 3; }
+  .sign { font-family: var(--font-heading); font-size: 23px; fill: var(--sign); }
+  .gate { fill: var(--gate); }
+  .ground { fill: var(--scene-ground, var(--ground)); }
+  .lantern, .guest, .wave, .star, .jaw { transform-box: fill-box; }
+
+  /* Christmas: the classrooms light up one after another, then the star lands on the tree. */
+  .scene--giang-sinh:not(.scene--still) .win { animation: light-on 0.35s steps(2, jump-none) var(--d) backwards; }
+  .scene:not(.scene--still) .star { transform-origin: 50% 50%; animation: star-land 1.1s cubic-bezier(0.3, 1.5, 0.6, 1) 1.8s backwards; }
+  .scene:not(.scene--still) .bulb { animation: twinkle 2.4s ease-in-out var(--d) infinite; }
+  .wave { transform-origin: 90% 95%; }
+  .scene:not(.scene--still) .wave { animation: wave 1.1s ease-in-out 2.6s 6 alternate; }
+  @keyframes light-on { from { fill: var(--dark); } }
+  @keyframes star-land { from { transform: translateY(-260px) rotate(-200deg); } }
+  @keyframes twinkle { 0%, 55%, 100% { opacity: 1; } 75% { opacity: 0.35; } }
+  @keyframes wave { to { transform: rotate(24deg); } }
+
+  /* Tet: lanterns sway while the lion hops at the gate and snaps its jaw. */
+  .lantern { transform-origin: 50% 0; }
+  .scene:not(.scene--still) .lantern { animation: sway 2.8s ease-in-out var(--d) infinite alternate; }
+  .scene--tet .guest { transform-origin: 50% 100%; }
+  .scene--tet:not(.scene--still) .guest { animation: lion 1.5s ease-in-out 0.4s infinite; }
+  .jaw { transform-origin: 50% 0; }
+  .scene:not(.scene--still) .jaw { animation: jaw 1.5s ease-in-out 0.4s infinite; }
+  @keyframes sway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+  @keyframes lion {
+    0%, 100% { transform: none; }
+    20% { transform: translateY(-16px) rotate(-5deg); }
+    40% { transform: none; }
+    60% { transform: translateY(-16px) rotate(5deg); }
+    80% { transform: none; }
+  }
+  @keyframes jaw { 0%, 40%, 80%, 100% { transform: scaleY(0.72); } 20%, 60% { transform: none; } }
+</style>

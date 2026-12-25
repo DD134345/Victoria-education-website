@@ -9,6 +9,7 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "03/12/2026 20:20"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+library_photo: co-so-vat-chat/01-toa-nha-chinh-cua-truong
 ---
 
 Năm học 2026 - 2027 ghi nhận nhiều thành tựu đáng tự hào của đội ngũ nhà giáo trong **Hệ thống Giáo dục Victoria Thăng Long**.

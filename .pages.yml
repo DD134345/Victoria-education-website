@@ -53,12 +53,53 @@ content:
             - { value: hoc-tap, label: Học tập }
             - { value: dinh-duong, label: Dinh dưỡng }
             - { value: tuyen-sinh, label: Tuyển sinh }
+      - name: theme
+        label: Giao diện lễ hội
+        type: select
+        default: khong
+        description: Trang bài viết sẽ có hình vẽ, màu sắc và hiệu ứng của ngày lễ. Bài bình thường để "Không".
+        options:
+          values:
+            - { value: khong, label: Không }
+            - { value: giang-sinh, label: Giáng sinh (tuyết rơi, ông già Noel) }
+            - { value: tet, label: Tết (hoa đào, múa lân) }
       - name: cover
         label: Ảnh đại diện
         type: image
         description: Chỉ thêm ảnh khi phụ huynh đã đồng ý, và phải bật mục xác nhận bên dưới. Nếu không, website sẽ không cập nhật được.
       - { name: cover_alt, label: Mô tả ảnh, type: string, description: 'Ví dụ: Các bé lớp C1 làm mô hình ruộng muối', options: { maxlength: 120 } }
+      - name: photos
+        label: Thêm ảnh của sự kiện
+        type: object
+        list: { max: 8 }
+        description: Các ảnh khác của bài, hiện sau phần nội dung. Cũng cần phụ huynh đồng ý.
+        fields:
+          - { name: src, label: Ảnh, type: image, required: true }
+          - { name: alt, label: Mô tả ảnh, type: string, required: true, options: { minlength: 3, maxlength: 120 } }
       - { name: photos_consent_checked, label: Đã kiểm tra phụ huynh đồng ý cho đăng ảnh, type: boolean, default: false }
+      - name: library_photo
+        label: Ảnh có sẵn của trường
+        type: select
+        default: khong
+        description: Dùng khi bài không có ảnh riêng. Website ghi rõ đây là ảnh tư liệu.
+        options:
+          values:
+            - { value: khong, label: Không dùng }
+            - { value: hoat-dong/co-doc-sach-cung-be, label: Đọc sách cùng cô }
+            - { value: hoat-dong/ke-chuyen-voi-thu-bong, label: Kể chuyện với thú bông }
+            - { value: banners/chinh-sach-bao-mat, label: Tập viết }
+            - { value: hoat-dong/co-va-be-hoc-dem, label: Học đếm }
+            - { value: hoat-dong/soi-cay-bang-kinh-lup, label: Khám phá cây xanh }
+            - { value: hoat-dong/lam-thu-cong-ngoai-troi, label: Làm thủ công }
+            - { value: co-so-vat-chat/07-goc-kham-pha-khoa-hoc, label: Khám phá khoa học }
+            - { value: hoat-dong/van-dong-theo-nhac, label: Vận động theo nhạc }
+            - { value: co-so-vat-chat/04-phong-the-chat-voi-tham-van-dong, label: Giờ thể chất }
+            - { value: banners/giao-duc-tuyen-sinh, label: Đạp xe trên sân cỏ }
+            - { value: hoat-dong/be-tu-xuc-com, label: Bữa ăn của bé }
+            - { value: co-so-vat-chat/06-goc-rua-tay-trong-lop, label: Rửa tay }
+            - { value: banners/cong-khai-bao-cao-thuong-nien, label: Lễ trưởng thành }
+            - { value: co-so-vat-chat/02-cong-truong-newton, label: Cổng trường ngày khai giảng }
+            - { value: co-so-vat-chat/01-toa-nha-chinh-cua-truong, label: Toà nhà trường }
       - name: body
         label: Nội dung
         type: rich-text

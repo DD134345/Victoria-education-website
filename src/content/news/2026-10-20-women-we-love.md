@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "16/11/2026 15:55"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-10-20-women-we-love-1.jpg
+cover_alt: "Các bé ngồi bên những dãy bàn trên sân trường trong ngày 20/10"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-10-20-women-we-love-2.jpg
+    alt: "Một bé trai vẽ trang trí chiếc cốc"
+  - src: /src/assets/news/2026-10-20-women-we-love-3.jpg
+    alt: "Hai bé gái khoe bông hoa tự làm"
 ---
 
 Nhân Ngày Phụ nữ Việt Nam 20/10, sân trường Newton ngập tràn yêu thương với sự kiện **“Women We Love”** của các bạn nhỏ khối A (5 – 6 tuổi): các con tự tin biểu diễn những ca khúc về mẹ và cô, rồi trao những món quà tự tay làm.

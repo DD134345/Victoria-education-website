@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "03/12/2026 20:20"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-12-02-a4-lam-quen-chu-cai-1.jpg
+cover_alt: "Cô giáo dạy chữ cái cho lớp A4"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-12-02-a4-lam-quen-chu-cai-2.jpg
+    alt: "Một bé trai viết chữ trên bảng con"
+  - src: /src/assets/news/2026-12-02-a4-lam-quen-chu-cai-3.jpg
+    alt: "Cô giáo hướng dẫn từng nhóm nhỏ"
 ---
 
 Trong giờ **Làm quen với chữ cái**, các bạn nhỏ lớp Mẫu giáo lớn **A4** (5 - 6 tuổi) cùng cô quan sát, khám phá và ghi nhớ từng nét chữ.

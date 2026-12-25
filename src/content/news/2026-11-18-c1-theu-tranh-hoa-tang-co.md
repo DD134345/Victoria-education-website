@@ -9,6 +9,7 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "03/12/2026 20:20"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+library_photo: hoat-dong/lam-thu-cong-ngoai-troi
 ---
 
 Hưởng ứng chuỗi hoạt động chào mừng Ngày Nhà giáo Việt Nam 20/11, lớp Mẫu giáo bé **C1** cùng nhau **thêu tranh hoa** tặng các cô giáo.
