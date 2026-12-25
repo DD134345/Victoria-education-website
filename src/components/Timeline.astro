@@ -254,9 +254,8 @@ const galleryId = `timeline-gallery-${Math.random().toString(36).slice(2, 8)}`;
   .timeline__card {
     background: #fff;
     border: 1px solid var(--brand-tint);
-    border-radius: 22px;
+    border-radius: var(--radius-md);
     padding: var(--space-5);
-    box-shadow: 0 2px 10px rgb(59 74 0 / 0.06);
     transition: box-shadow 0.25s ease, transform 0.25s ease;
   }
   .timeline__card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }

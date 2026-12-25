@@ -97,10 +97,14 @@ if (current && items.length > 0) {
   .breadcrumbs__separator {
     width: 16px;
     height: 16px;
-    color: var(--brand-tint);
+    color: var(--apple);
     flex-shrink: 0;
   }
 
+  /* Phones: the page title sits right below, so the last crumb is dropped. */
+  @media (max-width: 640px) {
+    .breadcrumbs__item:last-child, .breadcrumbs__item:nth-last-child(2) .breadcrumbs__separator { display: none; }
+  }
   /* Mobile: hide middle items if too many */
   @media (max-width: 480px) {
     .breadcrumbs__list { overflow-x: auto; padding-bottom: var(--space-1); }

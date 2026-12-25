@@ -21,11 +21,10 @@ const hrefFor = (n: number) => (n === 1 ? '/tin-tuc/' : `/tin-tuc/${n}/`);
 <PageLayout title={title} lead="Hoạt động, sự kiện và câu chuyện mới nhất của các bé và nhà trường.">
   <h2 class="sr-only">Danh sách tin tức</h2>
   <ul class="news-grid" role="list">
-    {page.data.map((entry, i) => (
-      <li data-reveal style={`--reveal-delay: ${(i % 3) * 90}ms;`}>
+    {page.data.map((entry) => (
+      <li>
         <NewsCard
           entry={{ data: { ...entry.data, slug: entrySlug(entry) } }}
-          variant={page.currentPage === 1 && i === 0 ? 'featured' : 'default'}
         />
       </li>
     ))}
@@ -33,7 +32,7 @@ const hrefFor = (n: number) => (n === 1 ? '/tin-tuc/' : `/tin-tuc/${n}/`);
 
   {page.lastPage > 1 && (
     <nav class="pager" aria-label="Phân trang tin tức">
-      {page.currentPage > 1 && <a class="pager__step" href={hrefFor(page.currentPage - 1)} rel="prev">← Trang trước</a>}
+      {page.currentPage > 1 && <a class="pager__step" href={hrefFor(page.currentPage - 1)} rel="prev">Trang trước</a>}
       <ol class="pager__list">
         {pages.map((n) => (
           <li>
@@ -41,31 +40,19 @@ const hrefFor = (n: number) => (n === 1 ? '/tin-tuc/' : `/tin-tuc/${n}/`);
           </li>
         ))}
       </ol>
-      {page.currentPage < page.lastPage && <a class="pager__step" href={hrefFor(page.currentPage + 1)} rel="next">Trang sau →</a>}
+      {page.currentPage < page.lastPage && <a class="pager__step" href={hrefFor(page.currentPage + 1)} rel="next">Trang sau</a>}
     </nav>
   )}
 
   {fanpage && (
-    <p class="fanpage" data-reveal>
+    <p class="fanpage">
       <a class="btn btn--outline" href={fanpage} rel="noopener">Xem thêm trên Fanpage</a>
     </p>
   )}
 </PageLayout>
 
 <style>
-  .news-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-6);
-    grid-template-columns: 1fr;
-  }
-  @media (min-width: 700px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) {
-    .news-grid { grid-template-columns: repeat(3, 1fr); }
-    .news-grid > li:first-child { grid-column: span 2; }
-  }
+  .news-grid { list-style: none; margin: 0; padding: 0; max-width: 60rem; }
   .pager {
     display: flex;
     flex-wrap: wrap;

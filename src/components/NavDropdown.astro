@@ -1,7 +1,7 @@
 ---
-// NavDropdown (restyle-A). Accessible dropdown for the white desktop nav.
+// NavDropdown Accessible dropdown for the white desktop nav.
 // Zero-JS open via :hover/:focus-within. Must sit inside <ul class="menu">;
-// the parent trigger keeps the animated green underline of plain nav links.
+// the trigger looks like the plain nav links.
 // Expects parent <li class="has-sub"> wrapper (rendered here).
 interface NavItem {
   label: string;
@@ -44,38 +44,22 @@ const { trigger, items, triggerHref = '#', triggerCurrent } = Astro.props;
 <style>
   .nav-dropdown { position: relative; }
   .nav-dropdown__trigger {
-    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: var(--space-1);
+    gap: 2px;
     min-height: var(--tap);
-    padding: 0 var(--space-1);
-    color: var(--brand-ink);
+    color: var(--ink);
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 500;
     font-size: var(--text-sm);
     white-space: nowrap;
   }
-  .nav-dropdown__trigger::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 8px;
-    height: 3px;
-    border-radius: 2px;
-    background: var(--brand);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.25s ease;
+  .nav-dropdown__trigger:hover, .nav-dropdown__trigger[aria-current='page'] {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.45em;
   }
-  .nav-dropdown__trigger:hover::after,
-  .nav-dropdown__trigger:focus-visible::after,
-  .nav-dropdown__trigger[aria-current='page']::after {
-    transform: scaleX(1);
-  }
-  .nav-dropdown__trigger[aria-current='page'] { color: var(--brand); }
-  @media (max-width: 1320px) { .nav-dropdown__trigger { font-size: 0.9rem; } }
   .nav-dropdown__arrow {
     width: 16px;
     height: 16px;
@@ -127,6 +111,6 @@ const { trigger, items, triggerHref = '#', triggerCurrent } = Astro.props;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .nav-dropdown__trigger::after, .nav-dropdown__arrow, .nav-dropdown__item { transition: none; }
+    .nav-dropdown__arrow, .nav-dropdown__item { transition: none; }
   }
 </style>

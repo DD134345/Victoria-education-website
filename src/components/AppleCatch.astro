@@ -1,0 +1,61 @@
+---
+// Closing call to action: Newton's apple falls into the hand from the school logo.
+// Both layers are cut from src/assets/brand/logo-newton-1024.png.
+import { Image } from 'astro:assets';
+import apple from '../assets/brand/logo-apple.png';
+import hand from '../assets/brand/logo-hand.png';
+
+interface Props { href: string; telHref?: string; hotline?: string }
+const { href, telHref, hotline } = Astro.props;
+---
+<section class="catch" aria-labelledby="catch-heading">
+  <div class="container catch__inner">
+    <div class="catch__art" data-reveal aria-hidden="true">
+      <Image src={hand} alt="" aria-hidden="true" width={420} loading="lazy" class="catch__hand" />
+      <span class="catch__fall"><Image src={apple} alt="" aria-hidden="true" width={200} loading="lazy" class="catch__apple" /></span>
+    </div>
+    <div>
+      <h2 id="catch-heading">Đặt lịch tham quan trường</h2>
+      <p>Mời ba mẹ đến thăm không gian học tập của các bé.</p>
+      <div class="catch__ctas">
+        <a class="btn btn--pink" href={href}>Đăng ký tham quan</a>
+        {telHref && <a class="btn btn--outline" href={telHref}>Gọi {hotline}</a>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .catch { background: var(--accent-soft); overflow: clip; }
+  .catch__inner { display: grid; gap: var(--space-8); align-items: center; padding: clamp(4rem, 9vw, 7rem) 0; }
+  .catch__art { position: relative; width: min(64vw, 22rem); margin-inline: auto; }
+  .catch__art :global(.catch__hand) { width: 100%; }
+  .catch__fall { position: absolute; left: 41.97%; top: 20.5%; width: 40.15%; }
+  .catch__art :global(.catch__apple) { width: 100%; transform-origin: 50% 100%; }
+  .catch h2 { font-size: var(--text-3xl); color: var(--ink); }
+  .catch p { font-size: var(--text-lg); }
+  .catch__ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+  @media (min-width: 900px) { .catch__inner { grid-template-columns: 2fr 3fr; gap: var(--space-16); } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .catch__art:not(.is-visible) .catch__fall { transform: translateY(-46rem); }
+    .catch__art.is-visible .catch__fall { animation: apple-fall 1.5s 0.25s both; }
+    .catch__art.is-visible :global(.catch__apple) { animation: apple-squash 1.5s 0.25s both; }
+  }
+  /* Gravity: ease-in on the way down, ease-out on the way up. */
+  @keyframes apple-fall {
+    0% { transform: translateY(-46rem) rotate(-50deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+    45% { transform: none; animation-timing-function: cubic-bezier(0.1, 0.5, 0.5, 1); }
+    62% { transform: translateY(-22%) rotate(5deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+    78% { transform: none; animation-timing-function: cubic-bezier(0.1, 0.5, 0.5, 1); }
+    87% { transform: translateY(-6%); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+    100% { transform: none; }
+  }
+  @keyframes apple-squash {
+    0%, 44% { transform: none; }
+    49% { transform: scale(1.08, 0.88); }
+    60%, 77% { transform: none; }
+    81% { transform: scale(1.03, 0.96); }
+    90%, 100% { transform: none; }
+  }
+</style>

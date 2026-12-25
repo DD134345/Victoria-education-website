@@ -1,5 +1,5 @@
 ---
-// MobileNav (restyle-A). Slide-in drawer for viewports below 1100px.
+// MobileNav (restyle-A). Slide-in drawer for viewports below 1280px.
 // Zero-JS open/close: controlled by the shared #nav-toggle checkbox rendered
 // in Header.astro (this component must be a later sibling of that checkbox
 // inside the same <header>). Submenus render expanded (indented) so touch
@@ -63,7 +63,8 @@ const ctaHref = (await isVisible('/giao-duc-tuyen-sinh/dang-ky/')) ? '/giao-duc-
     z-index: 90;
     cursor: pointer;
   }
-  #nav-toggle:checked ~ .mobile-nav__overlay {
+  /* :global because the checkbox belongs to Header.astro: a scoped selector never matches it. */
+  :global(#nav-toggle:checked) ~ .mobile-nav__overlay {
     opacity: 1;
     visibility: visible;
   }
@@ -85,11 +86,11 @@ const ctaHref = (await isVisible('/giao-duc-tuyen-sinh/dang-ky/')) ? '/giao-duc-
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
-  #nav-toggle:checked ~ .mobile-nav {
+  :global(#nav-toggle:checked) ~ .mobile-nav {
     visibility: visible;
     transform: translateX(0);
   }
-  @media (min-width: 1100px) {
+  @media (min-width: 1280px) {
     .mobile-nav, .mobile-nav__overlay { display: none; }
   }
 
@@ -99,7 +100,6 @@ const ctaHref = (await isVisible('/giao-duc-tuyen-sinh/dang-ky/')) ? '/giao-duc-
     justify-content: space-between;
     padding: var(--space-3) var(--space-4);
     background: var(--brand);
-    border-bottom: 3px solid var(--brand-ink);
   }
   .mobile-nav__title {
     font-family: var(--font-heading);

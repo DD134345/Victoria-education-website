@@ -1,6 +1,6 @@
 ---
 // FacilityGallery: every photo in src/assets/photos/co-so-vat-chat/ (sorted by file
-// name), in branded frames. Renders nothing while the folder is empty.
+// name), with its caption. Renders nothing while the folder is empty.
 import PhotoFrame from './PhotoFrame.astro';
 import { photosIn, altFor } from '../lib/photos';
 
@@ -14,9 +14,10 @@ const photos = limit ? all.slice(0, limit) : all;
     {heading && <h2 class="fg__title">{heading}</h2>}
     <ul class="fg__grid" role="list">
       {photos.map((p, i) => (
-        <li data-reveal style={`--reveal-delay: ${(i % 3) * 90}ms;`}>
-          <PhotoFrame src={p.src} alt={altFor(p.key, `Cơ sở vật chất – ảnh ${i + 1}`)} shape={i % 3 === 1 ? 'arch' : 'rounded'}
-            tone={i % 2 ? 'pink' : 'green'} sizes="(min-width: 1024px) 33vw, (min-width: 600px) 50vw, 100vw" />
+        <li data-reveal="wipe" style={`--reveal-delay: ${(i % 3) * 90}ms;`}>
+          <PhotoFrame src={p.src} alt={altFor(p.key, `Cơ sở vật chất – ảnh ${i + 1}`)}
+            sizes="(min-width: 1024px) 33vw, (min-width: 600px) 50vw, 100vw" />
+          <p class="fg__cap" aria-hidden="true">{altFor(p.key, '')}</p>
         </li>
       ))}
     </ul>
@@ -24,9 +25,15 @@ const photos = limit ? all.slice(0, limit) : all;
 )}
 
 <style>
-  .fg { margin: var(--space-12) 0; }
+  .fg { margin: 0 0 var(--space-12); }
+  :global(* + .fg) { margin-top: var(--space-16); }
   .fg__title { margin-bottom: var(--space-6); }
-  .fg__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-10) var(--space-6); grid-template-columns: 1fr; }
+  .fg__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-8) var(--space-5); grid-template-columns: 1fr; }
+  .fg__cap { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--muted); }
   @media (min-width: 600px) { .fg__grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) { .fg__grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) {
+    .fg__grid { grid-template-columns: repeat(6, 1fr); }
+    .fg__grid > li { grid-column: span 2; }
+    .fg__grid > li:nth-child(5n + 1), .fg__grid > li:nth-child(5n + 2) { grid-column: span 3; }
+  }
 </style>

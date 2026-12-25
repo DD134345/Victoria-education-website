@@ -8,7 +8,7 @@ export const getStaticPaths = () => onlyIf('/gioi-thieu/giao-vien/');
 
 const people = (await getPublished('teachers')).map((p) => p.data).sort((a, b) => a.order - b.order);
 ---
-<PageLayout title="Giáo viên của bé" eyebrow="Giới thiệu" lead="Những thầy cô đồng hành cùng bé mỗi ngày.">
+<PageLayout title="Giáo viên của bé" lead="Những thầy cô đồng hành cùng bé mỗi ngày.">
   <h2 class="sr-only">Danh sách giáo viên</h2>
   <ul class="people" role="list">
     {people.map((p, i) => (

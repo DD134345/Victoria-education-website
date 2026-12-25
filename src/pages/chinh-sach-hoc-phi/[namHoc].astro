@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 }
 const { entry } = Astro.props;
 ---
-<PageLayout title={`Học phí năm học ${entry.data.school_year}`} eyebrow="Chính sách học phí">
+<PageLayout title={`Học phí năm học ${entry.data.school_year}`}>
   <FeeTable {...feeTableProps(entry)} isPast />
   <p class="back"><a class="btn btn--outline" href="/chinh-sach-hoc-phi/">← Học phí năm học hiện tại</a></p>
 </PageLayout>

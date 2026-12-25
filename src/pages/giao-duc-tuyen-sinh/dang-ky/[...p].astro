@@ -21,7 +21,7 @@ const openUrl = formUrl.toString().replace('embedded=true', '');
 const privacy = await isVisible('/chinh-sach-bao-mat/');
 const body = 'Thông tin phụ huynh điền vào biểu mẫu được gửi trực tiếp tới bộ phận tuyển sinh của nhà trường qua Google Form. Website không lưu, không đọc và không xử lý các thông tin này.';
 ---
-<PageLayout title="Đăng ký tuyển sinh" eyebrow="Giáo dục – Tuyển sinh" tone="pink"
+<PageLayout title="Đăng ký tuyển sinh" tone="pink"
   lead="Để lại thông tin, bộ phận tuyển sinh sẽ liên hệ để hẹn lịch tham quan trường.">
   <ConsentNotice body={body}>
     <div slot="form-embed" class="form-embed" data-state="loading">

@@ -1,0 +1,74 @@
+---
+// "Tung dù": a stop-motion loop made from ten photos the school took in one burst on
+// the yard. Plays only while on screen, can be paused, and stays a still photo when
+// the visitor prefers reduced motion or has no JS.
+import { Image } from 'astro:assets';
+import clip from '../assets/motion/tung-du.mp4?url';
+import poster from '../assets/motion/tung-du.jpg';
+---
+<section class="play" aria-labelledby="play-heading">
+  <div class="play__media" data-play>
+    <Image src={poster} alt="Cô và các bé cùng tung chiếc dù nhiều màu trên sân cỏ, quả bóng xanh nảy trên dù"
+      widths={[640, 960, 1180]} sizes="(min-width: 900px) 66vw, 100vw" loading="lazy" class="play__still" />
+    <video class="play__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src={clip}></video>
+    <button class="play__toggle" type="button" hidden aria-label="Dừng ảnh động">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false">
+        <path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" /><path class="i-play" d="M8 5l11 7-11 7z" />
+      </svg>
+    </button>
+  </div>
+  <div class="play__text">
+    <h2 id="play-heading">Một, hai, ba, tung!</h2>
+    <p>Trò tung dù trên sân cỏ: cả nhóm phải nâng dù cùng một nhịp thì quả bóng mới không rơi.</p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-play]').forEach((root) => {
+    const video = root.querySelector('video')!;
+    const button = root.querySelector('button')!;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    let stopped = false;
+    const paint = () => {
+      root.classList.toggle('is-paused', stopped);
+      button.setAttribute('aria-label', stopped ? 'Chạy ảnh động' : 'Dừng ảnh động');
+    };
+    video.addEventListener('playing', () => { root.classList.add('is-ready'); button.hidden = false; }, { once: true });
+    button.addEventListener('click', () => {
+      stopped = !stopped;
+      if (stopped) video.pause(); else void video.play().catch(() => {});
+      paint();
+    });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !stopped) {
+        if (!video.src) video.src = video.dataset.src!;
+        void video.play().catch(() => {});
+      } else video.pause();
+    }, { threshold: 0.25 }).observe(root);
+  });
+</script>
+
+<style>
+  .play { background: var(--brand-ink); color: #fff; display: grid; }
+  .play__media { position: relative; aspect-ratio: 1180 / 746; overflow: hidden; }
+  .play__still, .play__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .play__video { opacity: 0; }
+  .is-ready .play__video { opacity: 1; }
+  .play__toggle {
+    position: absolute; right: var(--space-4); bottom: var(--space-4);
+    width: var(--tap); height: var(--tap); border: 0; border-radius: 50%;
+    display: grid; place-items: center; background: #fff; color: var(--brand-ink); cursor: pointer;
+  }
+  .play__toggle[hidden] { display: none; }
+  .play__toggle:hover { background: var(--brand-tint); }
+  .i-play, .is-paused .i-pause { display: none; }
+  .is-paused .i-play { display: inline; }
+  .play__text { padding: var(--space-8) var(--space-4) var(--space-12); }
+  .play h2 { color: #fff; font-size: var(--text-3xl); }
+  .play p { margin: 0; font-size: var(--text-lg); max-width: 34ch; color: var(--brand-soft); }
+  @media (min-width: 900px) {
+    .play { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+    .play__media { max-height: 44rem; width: 100%; }
+    .play__text { align-self: center; padding: var(--space-8) clamp(1.5rem, 4vw, 4rem); }
+  }
+</style>

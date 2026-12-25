@@ -3,22 +3,29 @@
 @import '@fontsource/be-vietnam-pro/400.css';
 @import '@fontsource/be-vietnam-pro/500.css';
 @import '@fontsource/be-vietnam-pro/600.css';
-@import '@fontsource/baloo-2/600.css';
-@import '@fontsource/baloo-2/700.css';
+@import '@fontsource/paytone-one/400.css';
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
 
 /* overflow-x: clip (not hidden) so decorative frame backdrops never cause sideways
    scroll on phones, while position: sticky keeps working. */
-html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  scroll-padding-top: calc(var(--header) + 1rem);
+  /* Paytone One has a single weight: never let the browser fake a bolder one. */
+  font-synthesis: none;
+}
+
+/* Cross-page fade between pages of the site (ignored by older browsers). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
 
 body {
   margin: 0;
-  background:
-    radial-gradient(48rem 24rem at 6% -6rem, var(--brand-soft) 0%, transparent 60%),
-    radial-gradient(44rem 22rem at 98% 2rem, var(--accent-soft) 0%, transparent 55%),
-    var(--surface);
+  background: var(--surface);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--text-base);
@@ -34,14 +41,14 @@ body {
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
   line-height: var(--leading-tight);
-  font-weight: 700;
+  font-weight: 400;
   color: var(--brand-ink);
   margin: 0 0 var(--space-4);
   text-wrap: balance;
 }
 h1 { font-size: var(--text-3xl); }
 h2 { font-size: var(--text-2xl); }
-h3 { font-size: var(--text-xl); font-weight: 600; }
+h3 { font-size: var(--text-xl); }
 
 p { margin: 0 0 var(--space-4); max-width: 68ch; }
 
@@ -90,37 +97,31 @@ small, .muted, time { color: var(--muted); }
     transform 0.25s ease, box-shadow 0.25s ease;
 }
 .btn:active { transform: scale(0.98); }
-.btn--green { background: var(--brand); color: #fff; box-shadow: 0 8px 20px rgb(83 101 1 / 0.22); }
-.btn--green:hover { background: var(--brand-ink); color: #fff; transform: translateY(-2px); }
-.btn--pink { background: var(--accent-strong); color: #fff; box-shadow: 0 8px 20px rgb(201 48 58 / 0.25); }
-.btn--pink:hover { background: var(--accent-ink); color: #fff; transform: translateY(-2px); }
+.btn--green { background: var(--brand); color: #fff; }
+.btn--green:hover { background: var(--brand-ink); color: #fff; }
+.btn--pink { background: var(--accent-strong); color: #fff; }
+.btn--pink:hover { background: var(--accent-ink); color: #fff; }
 .btn--outline { background: #fff; color: var(--brand-ink); border-color: var(--brand); }
-.btn--outline:hover { background: var(--brand); color: #fff; transform: translateY(-2px); }
+.btn--outline:hover { background: var(--brand); color: #fff; }
 
-/* Scroll-reveal: hidden ONLY when <html class="js"> (set by an inline script
-   in BaseLayout). Content is fully visible when JS is off. The single
-   IntersectionObserver in BaseLayout adds .is-visible. Stagger per item with
-   style="--reveal-delay: 90ms". */
-html.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--reveal-delay, 0ms);
+/* Reveal on scroll. The observer in BaseLayout adds .is-visible to every
+   [data-reveal]. Text never hides or slides; only photos marked
+   data-reveal="wipe" are uncovered from the bottom up. Without JS, or with
+   reduced motion, everything is simply visible. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal='wipe'] {
+    clip-path: inset(0 0 100% 0 round var(--radius-md));
+    transition: clip-path 0.9s var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  html.js [data-reveal='wipe'].is-visible { clip-path: inset(0 0 0 0 round var(--radius-md)); }
+  html.js [data-reveal='wipe'].reveal-now { transition: none; }
 }
-html.js [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
-html.js [data-reveal].reveal-now { transition: none; }
 
 /* Gentle ambient motion (transform/opacity only). */
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
-}
-@keyframes shimmer {
-  from { opacity: 0.35; }
-  to { opacity: 0.7; }
 }
 
 .skip-link {
@@ -139,11 +140,6 @@ html.js [data-reveal].reveal-now { transition: none; }
     transition-property: color, background-color, border-color, outline-color, box-shadow, opacity, fill, stroke !important;
     transition-duration: 0.2s !important;
   }
-  /* Scroll reveal: fade only, never slide. */
-  html.js [data-reveal] { transform: none !important; transition: opacity 0.5s ease !important; }
-  /* Page titles fade in without moving. */
-  .page-hero__title, .page-hero__lead { animation: rm-fade 0.6s ease both !important; }
-  .page-hero__title::after { animation: none !important; transform: none !important; }
   /* Hover states must not move things. */
   .btn:hover, .btn:active, .hero__cta:hover, .news-card:hover, .notice-item:hover, .news-card__pill:hover,
   .tile:hover, .tile__cta:hover, .group:hover, .kids a:hover, .rule-links a:hover, .article-nav__link:hover,
@@ -151,7 +147,6 @@ html.js [data-reveal].reveal-now { transition: none; }
     transform: none !important;
   }
 }
-@keyframes rm-fade { from { opacity: 0; } to { opacity: 1; } }
 
 /* Visually hidden but read by screen readers (table captions, list headings). */
 .sr-only {

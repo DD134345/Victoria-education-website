@@ -36,7 +36,7 @@ const done = HOME_SLOTS.filter((s) => filled(s.key)).length + banners.filter((b)
     <ul class="kh__grid" role="list">
       {HOME_SLOTS.map((s) => (
         <li class="kh__item">
-          <PhotoFrame photoKey={s.key} shape={s.shape} ratio={s.ratio} sizes="300px" decorate={false} />
+          <PhotoFrame photoKey={s.key} shape={s.shape} ratio={s.ratio} sizes="300px" />
           <p class="kh__where">{s.where}</p>
           <p class:list={['kh__state', { 'kh__state--ok': filled(s.key) }]}>{filled(s.key) ? 'Đã có ảnh' : 'Chưa có ảnh'}</p>
         </li>
@@ -49,7 +49,7 @@ const done = HOME_SLOTS.filter((s) => filled(s.key)).length + banners.filter((b)
     ) : (
       <ul class="kh__grid" role="list">
         {facility.map((f) => (
-          <li class="kh__item"><PhotoFrame photoKey={f.key} sizes="300px" decorate={false} /><p class="kh__where"><code>{f.key}</code></p></li>
+          <li class="kh__item"><PhotoFrame photoKey={f.key} sizes="300px" /><p class="kh__where"><code>{f.key}</code></p></li>
         ))}
       </ul>
     )}
@@ -58,7 +58,7 @@ const done = HOME_SLOTS.filter((s) => filled(s.key)).length + banners.filter((b)
     <ul class="kh__grid kh__grid--small" role="list">
       {banners.map((b) => (
         <li class="kh__item">
-          <PhotoFrame photoKey={b.key} shape="arch" ratio="5 / 4" sizes="240px" decorate={false} />
+          <PhotoFrame photoKey={b.key} ratio="3 / 2" sizes="240px" />
           <p class="kh__where">{b.label} <span class="kh__route">{b.route}</span></p>
           <p class:list={['kh__state', { 'kh__state--ok': filled(b.key) }]}>{filled(b.key) ? 'Đã có ảnh' : 'Chưa có ảnh'}</p>
         </li>

@@ -1,5 +1,5 @@
 ---
-// Homepage (restyle-B). Only approved content renders. Every section hides
+// Homepage. Photo-led: every section has its own layout, no repeated card grid. Only approved content renders. Every section hides
 // when empty in production. Dev preview: when import.meta.env.DEV is true AND
 // a section has no real data, clearly-labelled "[Mẫu]" demo content from
 // src/lib/demo.ts fills that section only (never in production builds).
@@ -12,19 +12,20 @@ import { slug as slugify } from '../lib/slug';
 
 import SectionTitle from '../components/SectionTitle.astro';
 import Hero from '../components/Hero.astro';
-import CardGrid from '../components/CardGrid.astro';
 import NewsCard from '../components/NewsCard.astro';
 import NoticeItem from '../components/NoticeItem.astro';
-import FactsBand from '../components/FactsBand.astro';
 import MethodCards from '../components/MethodCards.astro';
 import ClassCard from '../components/ClassCard.astro';
 import Timeline from '../components/Timeline.astro';
-import MenuTable from '../components/MenuTable.astro';
+import MenuDays from '../components/MenuDays.astro';
+import ParachutePlay from '../components/ParachutePlay.astro';
+import PhotoWall from '../components/PhotoWall.astro';
+import AppleCatch from '../components/AppleCatch.astro';
+import PhotoFrame from '../components/PhotoFrame.astro';
 import TestimonialTabs from '../components/TestimonialTabs.astro';
 import AlbumTeaser from '../components/AlbumTeaser.astro';
 import PartnerStrip from '../components/PartnerStrip.astro';
-import FacilityStrip from '../components/FacilityStrip.astro';
-import { photo, altFor, classKey } from '../lib/photos';
+import { hasPhoto, classKey } from '../lib/photos';
 
 import siteFactsRaw from '../data/site-facts.json';
 import dailyScheduleRaw from '../data/daily-schedule.json';
@@ -42,7 +43,7 @@ const hasOwnerMarker = (v: unknown): boolean =>
 const cleanList = <T,>(raw: unknown): T[] =>
   Array.isArray(raw) ? (raw as T[]).filter((item) => !hasOwnerMarker(item)) : [];
 
-// News: dedupe by id + title, newest first, take 3. Adapt to NewsCard Props (slug derived, never invented facts).
+// News: dedupe by id + title, newest first, take 5. Adapt to NewsCard Props (slug derived, never invented facts).
 const allNews = await getPublished('news');
 const seenIds = new Set<string>();
 const seenTitles = new Set<string>();
@@ -54,7 +55,7 @@ const news = [...allNews]
     seenTitles.add(n.data.title);
     return true;
   })
-  .slice(0, 3)
+  .slice(0, 5)
   .map((entry) => ({
     data: {
       title: entry.data.title,
@@ -159,6 +160,8 @@ const hasRealPartners =
   (partnersRaw as Array<{ name?: string; logo?: string; image?: unknown }>).some(
     (p) => p && p.name && (p.logo || p.image) && !hasOwnerMarker(p),
   );
+const shownFacts = facts.length ? facts : demoFacts.map((f) => ({ title: f.value, text: f.label }));
+const shownReasons = reasons.length ? reasons : demoReasons.map((r) => ({ title: r.title, text: r.text, href: undefined }));
 const demoBadge = demo?.DEMO_BADGE ?? 'Nội dung mẫu';
 
 // Hotline: TODO-OWNER counts as missing -> no "Gọi ngay" CTA anywhere.
@@ -176,6 +179,8 @@ const dangKyHref = (await isVisible('/giao-duc-tuyen-sinh/dang-ky/'))
 const routes = await visibleRoutes();
 const tinTucVisible = routes['/tin-tuc/'] === true;
 const thongBaoVisible = routes['/thong-bao/'] === true;
+const gioiThieuVisible = routes['/gioi-thieu/'] === true;
+const thucDonVisible = routes['/giao-duc-tuyen-sinh/thuc-don/'] === true;
 const phuongPhapVisible = routes['/giao-duc-tuyen-sinh/phuong-phap/'] === true;
 // Owner-provided internal hrefs: drop them when the target route is not generated.
 const safeHref = (href?: string): string | undefined => {
@@ -195,134 +200,101 @@ const safeHref = (href?: string): string | undefined => {
       subtext="Thành viên Hệ thống Giáo dục Victoria"
       primaryCta={{ label: 'Đăng ký tham quan', href: dangKyHref }}
       {...(hasHotline ? { secondaryCta: { label: 'Gọi ngay', href: telHref } } : {})}
-      background="gradient"
     />
 
-    <!-- 2: reasons -->
-    {(reasons.length > 0 || demoReasons.length > 0) && (
-      <div class="home-block">
-        <div class="container" data-reveal>
-          {demoReasons.length > 0 && (
-            <p class="demo-note"><span>{demoBadge}</span></p>
-          )}
-          <SectionTitle title="Vì sao chọn" accent="Newton" align="center" />
+    <!-- 2: the school in three facts -->
+    {shownFacts.length > 0 && (
+      <section class="about" aria-labelledby="about-heading">
+        <div class="about__photo" data-reveal="wipe">
+          <PhotoFrame photoKey="hoat-dong/thay-giao-va-cac-be" ratio="3 / 2" sizes="(min-width: 900px) 55vw, 100vw" />
         </div>
-        {reasons.length > 0 ? (
-          <CardGrid
-            cols={3}
-            cards={reasons.map((r, i) => ({ title: r.title, description: r.text, href: safeHref(r.href), image: photo(`home-ly-do-${i + 1}`), imageAlt: altFor(`home-ly-do-${i + 1}`, r.title) }))}
-          />
-        ) : (
-          <CardGrid
-            cols={3}
-            subheading={demo?.demoOverview}
-            cards={demoReasons.map((r) => ({ title: r.title, description: r.text }))}
-          />
-        )}
-      </div>
-    )}
-
-    {/* 2b: facility photos (assets/photos/co-so-vat-chat) */}
-    <FacilityStrip />
-
-    <!-- 3: news -->
-    {(news.length > 0 || demoNews.length > 0) && (
-      <section class="news-section home-section">
-        <div class="container">
-          {demoNews.length > 0 && (
-            <p class="demo-note"><span>{demoBadge}</span></p>
-          )}
-          <div data-reveal>
-            <SectionTitle title="Tin tức" accent="Sự kiện" align="center" />
-          </div>
-          <ul class="news-grid">
-            {news.map((n, i) => (
-              <li data-reveal style={`--reveal-delay: ${(i % 3) * 90}ms;`}>
-                <NewsCard entry={n} />
-              </li>
-            ))}
-            {demoNews.map((n, i) => (
-              <li data-reveal style={`--reveal-delay: ${(i % 3) * 90}ms;`}>
-                <NewsCard
-                  entry={{
-                    data: {
-                      title: n.title,
-                      date: n.date,
-                      summary: n.summary,
-                      category: n.category,
-                      cover: n.cover,
-                      cover_alt: n.coverAlt,
-                      slug: 'minh-hoa',
-                    },
-                  }}
-                  href={null}
-                />
-              </li>
-            ))}
-          </ul>
-          <div class="more-row">
-            {tinTucVisible && <a class="more-link" href="/tin-tuc/">Xem tất cả</a>}
-          </div>
+        <div class="about__text">
+          {facts.length === 0 && <p class="demo-note"><span>{demoBadge}</span></p>}
+          <h2 id="about-heading" class="sr-only">Newton hôm nay</h2>
+          <dl>
+            {shownFacts.map((f) => <div><dt>{f.title}</dt><dd>{f.text}</dd></div>)}
+          </dl>
+          {gioiThieuVisible && <a class="btn btn--outline" href="/gioi-thieu/">Giới thiệu về trường</a>}
         </div>
       </section>
     )}
 
-    <!-- 4: notices -->
-    {(activeNotices.length > 0 || demoNotices.length > 0) && (
-      <section class="notices-section home-section home-section--alt">
-        <div class="container">
-          {demoNotices.length > 0 && (
-            <p class="demo-note"><span>{demoBadge}</span></p>
-          )}
-          <div data-reveal>
-            <SectionTitle title="Thông báo" accent="mới nhất" align="center" />
-          </div>
-          <ul class="notices-list">
-            {activeNotices.map((n, i) => (
-              <li data-reveal style={`--reveal-delay: ${(i % 3) * 90}ms;`}>
-                <NoticeItem entry={n} />
+    <!-- 3: reasons, one large and the rest stacked beside it -->
+    {shownReasons.length > 0 && (
+      <section class="why container" aria-labelledby="why-heading">
+        {reasons.length === 0 && <p class="demo-note"><span>{demoBadge}</span></p>}
+        <SectionTitle title="Vì sao chọn Newton" id="why-heading" />
+        <ul class="why__list" role="list">
+          {shownReasons.map((r, i) => {
+            const href = safeHref(r.href);
+            const key = `home-ly-do-${i + 1}`;
+            return (
+              <li>
+                {(hasPhoto(key) || import.meta.env.DEV) && (
+                  <div data-reveal="wipe"><PhotoFrame photoKey={key} alt={r.title} ratio={i === 0 ? '4 / 3' : '1 / 1'} sizes={i === 0 ? '(min-width: 900px) 55vw, 100vw' : '(min-width: 900px) 22vw, 100vw'} /></div>
+                )}
+                <div>
+                  <h3>{href ? <a href={href}>{r.title}</a> : r.title}</h3>
+                  <p>{r.text}</p>
+                </div>
               </li>
-            ))}
-            {demoNotices.map((n, i) => (
-              <li data-reveal style={`--reveal-delay: ${(i % 3) * 90}ms;`}>
-                <NoticeItem
-                  entry={{
-                    data: { title: n.title, date: n.date, summary: n.summary, slug: 'minh-hoa' },
-                  }}
-                  href={null}
-                />
-              </li>
-            ))}
-          </ul>
-          <div class="more-row">
-            {thongBaoVisible && <a class="more-link" href="/thong-bao/">Xem tất cả</a>}
-          </div>
-        </div>
+            );
+          })}
+        </ul>
       </section>
     )}
 
-    <!-- 5: facts -->
-    {(facts.length > 0 || demoFacts.length > 0) && (
-      <div data-reveal>
-        {facts.length > 0 ? (
-          <FactsBand facts={facts.map((f) => ({ value: f.title, label: f.text }))} />
-        ) : (
-          <div class="demo-band">
-            <p class="demo-note demo-note--on-dark"><span>{demoBadge}</span></p>
-            <FactsBand facts={demoFacts} />
+    <!-- 4: stop-motion made from the school's own photos -->
+    <ParachutePlay />
+
+    <!-- 5: photo wall (assets/photos/hoat-dong and co-so-vat-chat) -->
+    <PhotoWall />
+
+    <!-- 6: news, with notices beside it -->
+    {(news.length + demoNews.length + activeNotices.length + demoNotices.length > 0) && (
+      <section class:list={['updates', 'container', { 'updates--split': activeNotices.length + demoNotices.length > 0 }]}>
+        {(news.length > 0 || demoNews.length > 0) && (
+          <div>
+            {demoNews.length > 0 && <p class="demo-note"><span>{demoBadge}</span></p>}
+            <SectionTitle title="Tin tức – Sự kiện" />
+            <ul class="updates__news" role="list">
+              {news.map((n) => <li><NewsCard entry={n} /></li>)}
+              {demoNews.map((n) => (
+                <li>
+                  <NewsCard
+                    entry={{ data: { title: n.title, date: n.date, summary: n.summary, category: n.category, cover: n.cover, cover_alt: n.coverAlt, slug: 'minh-hoa' } }}
+                    href={null}
+                  />
+                </li>
+              ))}
+            </ul>
+            {tinTucVisible && <a class="btn btn--outline" href="/tin-tuc/">Xem tất cả tin tức</a>}
           </div>
         )}
-      </div>
+        {(activeNotices.length > 0 || demoNotices.length > 0) && (
+          <aside aria-labelledby="notices-heading">
+            {demoNotices.length > 0 && <p class="demo-note"><span>{demoBadge}</span></p>}
+            <h2 id="notices-heading">Thông báo</h2>
+            <ul class="updates__notices" role="list">
+              {activeNotices.map((n) => <li><NoticeItem entry={n} /></li>)}
+              {demoNotices.map((n) => (
+                <li><NoticeItem entry={{ data: { title: n.title, date: n.date, summary: n.summary, slug: 'minh-hoa' } }} href={null} /></li>
+              ))}
+            </ul>
+            {thongBaoVisible && <a class="btn btn--outline" href="/thong-bao/">Xem tất cả thông báo</a>}
+          </aside>
+        )}
+      </section>
     )}
 
-    <!-- 6: MethodCards (only when the phuong-phap route is generated, or demo) -->
+    <!-- 7: MethodCards (only when the phuong-phap route is generated, or demo) -->
     {((methods.length > 0 && phuongPhapVisible) || demoMethods.length > 0) && (
       <div class="home-block">
-        <div class="container" data-reveal>
+        <div class="container">
           {demoMethods.length > 0 && (
             <p class="demo-note"><span>{demoBadge}</span></p>
           )}
-          <SectionTitle title="Phương pháp" accent="giáo dục" align="center" />
+          <SectionTitle title="Phương pháp giáo dục" />
         </div>
         {methods.length > 0 && phuongPhapVisible ? (
           <MethodCards methods={methods} />
@@ -332,16 +304,16 @@ const safeHref = (href?: string): string | undefined => {
       </div>
     )}
 
-    <!-- 7: classes -->
+    <!-- 8: classes -->
     {classItems.length > 0 && (
       <section class="classes-section home-section">
         <div class="container">
-          <div data-reveal>
-            <SectionTitle title="Lớp học" accent="của bé" align="center" />
+          <div>
+            <SectionTitle title="Lớp học của bé" />
           </div>
           <div class="classes-grid">
-            {classItems.slice(0, 3).map((c, i) => (
-              <div data-reveal style={`--reveal-delay: ${(i % 3) * 90}ms;`}>
+            {classItems.slice(0, 3).map((c) => (
+              <div>
                 <ClassCard
                   ageGroup={c.ageGroup}
                   className={c.className}
@@ -358,14 +330,14 @@ const safeHref = (href?: string): string | undefined => {
       </section>
     )}
 
-    <!-- 8: daily schedule -->
+    <!-- 9: daily schedule -->
     {(scheduleItems.length > 0 || demoSchedule.length > 0) && (
       <div class="home-block">
-        <div class="container" data-reveal>
+        <div class="container">
           {demoSchedule.length > 0 && (
             <p class="demo-note"><span>{demoBadge}</span></p>
           )}
-          <SectionTitle title="Một ngày" accent="của bé" align="center" />
+          <SectionTitle title="Một ngày của bé" />
         </div>
         {scheduleItems.length > 0 ? (
           <Timeline
@@ -382,19 +354,19 @@ const safeHref = (href?: string): string | undefined => {
       </div>
     )}
 
-    <!-- 9: weekly menu -->
+    <!-- 10: weekly menu -->
     {showMenu && latestMenu && latestWeekStart && (
-      <MenuTable weekStart={latestWeekStart} days={latestMenu.data.days} />
+      <MenuDays weekStart={latestWeekStart} days={latestMenu.data.days} href={thucDonVisible ? '/giao-duc-tuyen-sinh/thuc-don/' : undefined} />
     )}
 
-    <!-- 10: testimonials -->
+    <!-- 11: testimonials -->
     {(showTestimonials || demoTestimonials) && (
       <div class="home-block">
-        <div class="container" data-reveal>
+        <div class="container">
           {demoTestimonials && (
             <p class="demo-note"><span>{demoBadge}</span></p>
           )}
-          <SectionTitle title="Cảm nhận" accent="yêu thương" align="center" />
+          <SectionTitle title="Cảm nhận yêu thương" />
         </div>
         {showTestimonials ? (
           <TestimonialTabs parents={parentTestimonials} teachers={[]} />
@@ -417,14 +389,14 @@ const safeHref = (href?: string): string | undefined => {
       </div>
     )}
 
-    <!-- 11: albums -->
+    <!-- 12: albums -->
     {(showAlbums || demoAlbumItems.length > 0) && (
       <div class="home-block">
-        <div class="container" data-reveal>
+        <div class="container">
           {demoAlbumItems.length > 0 && (
             <p class="demo-note"><span>{demoBadge}</span></p>
           )}
-          <SectionTitle title="Thư viện" accent="hình ảnh" align="center" />
+          <SectionTitle title="Thư viện hình ảnh" />
         </div>
         {showAlbums ? (
           <AlbumTeaser limit={3} />
@@ -434,14 +406,14 @@ const safeHref = (href?: string): string | undefined => {
       </div>
     )}
 
-    <!-- 12: partners (hidden when partners.json is empty; demo in dev) -->
+    <!-- 13: partners (hidden when partners.json is empty; demo in dev) -->
     {(hasRealPartners || demoPartners.length > 0) && (
       <div class="home-block">
-        <div class="container" data-reveal>
+        <div class="container">
           {demoPartners.length > 0 && !hasRealPartners && (
             <p class="demo-note"><span>{demoBadge}</span></p>
           )}
-          <SectionTitle title="Đơn vị" accent="đồng hành" align="center" />
+          <SectionTitle title="Đơn vị đồng hành" />
         </div>
         {hasRealPartners ? (
           <PartnerStrip />
@@ -451,172 +423,53 @@ const safeHref = (href?: string): string | undefined => {
       </div>
     )}
 
-    <!-- 13: CTA band -->
-    <section class="cta-band" aria-labelledby="cta-band-heading">
-      <div class="container" data-reveal>
-        <h2 id="cta-band-heading">Đặt lịch tham quan trường</h2>
-        <p class="cta-band__text">Mời ba mẹ đến thăm không gian học tập của các bé.</p>
-        <div class="cta-band__actions">
-          <a class="cta-band__btn cta-band__btn--primary" href={dangKyHref}>
-            Đăng ký tham quan
-          </a>
-          {hasHotline && (
-            <a class="cta-band__btn cta-band__btn--ghost" href={telHref}>
-              Gọi ngay
-            </a>
-          )}
-        </div>
-      </div>
-    </section>
+    <!-- 14: closing call to action -->
+    <AppleCatch href={dangKyHref} {...(hasHotline ? { telHref, hotline } : {})} />
   </main>
 </BaseLayout>
 
 <style>
-  /* Homepage rhythm: components own their padding; wrappers only separate blocks. */
-  .home-block { padding: var(--space-4) 0; }
-  .home-block:first-of-type { padding-top: var(--space-8); }
-  .home-section { padding: var(--space-12) 0; }
-  .home-section--alt { background: var(--surface-alt); }
+  main { --gap-section: clamp(4rem, 9vw, 7rem); }
+  .home-block, .home-section { padding: var(--gap-section) 0; }
+
+  .about { display: grid; gap: var(--space-8); padding-bottom: var(--gap-section); }
+  .about__text { width: min(100% - 2 * var(--space-4), 34rem); margin-inline: auto; }
+  .about dl { margin: 0 0 var(--space-8); display: grid; gap: var(--space-6); }
+  .about dt { font-family: var(--font-heading); font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); line-height: 1.15; color: var(--accent-strong); }
+  .about dd { margin: var(--space-1) 0 0; font-size: var(--text-lg); }
+  @media (min-width: 900px) {
+    .about { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-top: var(--space-6); }
+    .about__photo :global(.pf__frame) { border-start-start-radius: 0; border-end-start-radius: 0; }
+    .about__text { margin-inline: 0; width: auto; padding-right: var(--space-6); max-width: 34rem; }
+  }
+
+  .why { padding-bottom: var(--gap-section); }
+  .why__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-10); }
+  .why__list li { display: grid; gap: var(--space-5); align-content: start; }
+  .why h3 { margin-bottom: var(--space-2); }
+  .why h3 a { color: inherit; }
+  .why li p { margin: 0; }
+  @media (min-width: 900px) {
+    .why__list { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-10) clamp(2rem, 5vw, 4.5rem); }
+    .why__list li:first-child { grid-row: span 2; }
+    .why__list li:first-child h3 { font-size: var(--text-2xl); }
+    .why__list li:first-child p { font-size: var(--text-lg); }
+    .why__list li:not(:first-child) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; align-content: center; }
+  }
+
+  .updates { display: grid; gap: var(--space-16); padding-bottom: var(--gap-section); }
+  .updates ul { list-style: none; margin: 0 0 var(--space-6); padding: 0; }
+  .updates__notices { display: grid; gap: var(--space-4); }
+  .updates aside h2 { font-size: var(--text-xl); }
+  @media (min-width: 1000px) {
+    .updates--split { grid-template-columns: minmax(0, 1fr) 20rem; gap: clamp(2.5rem, 6vw, 5rem); }
+    .updates aside { position: sticky; top: calc(var(--header) + var(--space-6)); align-self: start; }
+  }
+
+  .classes-grid { display: grid; gap: var(--space-6); }
+  @media (min-width: 768px) { .classes-grid { grid-template-columns: repeat(2, 1fr); } }
 
   /* Dev-preview badge: visible "Nội dung mẫu" marker on each demo section. */
-  .demo-note { text-align: center; margin: 0 0 var(--space-4); }
-  .demo-note span {
-    display: inline-block;
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #fff;
-    background: var(--accent-strong);
-    border-radius: var(--radius-pill);
-    padding: var(--space-2) var(--space-5);
-    min-height: var(--tap);
-    line-height: calc(var(--tap) - 2 * var(--space-2));
-  }
-  .demo-band { position: relative; }
-  .demo-band .demo-note--on-dark {
-    position: absolute;
-    top: var(--space-5);
-    left: 0;
-    right: 0;
-    z-index: 2;
-  }
-  .demo-band .facts { padding-top: calc(var(--space-16) + var(--space-8)); }
-
-  .news-grid {
-    list-style: none;
-    margin: var(--space-8) 0 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-6);
-    grid-template-columns: 1fr;
-  }
-  @media (min-width: 768px) {
-    .news-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (min-width: 1100px) {
-    .news-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-  .notices-list {
-    list-style: none;
-    margin: var(--space-8) 0 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-5);
-    grid-template-columns: 1fr;
-  }
-  @media (min-width: 900px) {
-    .notices-list { grid-template-columns: repeat(3, 1fr); }
-  }
-  .classes-grid {
-    display: grid;
-    gap: var(--space-6);
-    grid-template-columns: 1fr;
-    margin-top: var(--space-8);
-  }
-  @media (min-width: 768px) {
-    .classes-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (min-width: 1100px) {
-    .classes-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-
-  .more-row { margin-top: var(--space-8); text-align: center; }
-  .more-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: var(--tap);
-    padding: var(--space-2) var(--space-6);
-    border-radius: var(--radius-pill);
-    border: 2px solid var(--brand);
-    color: var(--brand-ink);
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
-  }
-  .more-link:hover { background: var(--brand); color: #fff; transform: translateY(-2px); }
-
-  /* CTA band: green-to-pink gradient, white Baloo 2 heading, pill buttons. */
-  .cta-band {
-    position: relative;
-    overflow: clip;
-    text-align: center;
-    padding: var(--space-16) var(--space-4);
-    background:
-      radial-gradient(30rem 16rem at 90% 110%, rgb(255 90 90 / 0.4) 0%, transparent 60%),
-      linear-gradient(140deg, var(--brand-ink) 0%, var(--brand) 70%);
-  }
-  .cta-band h2 {
-    font-family: var(--font-heading);
-    font-size: var(--text-2xl);
-    color: #fff;
-    margin: 0 0 var(--space-2);
-  }
-  .cta-band__text { color: rgb(255 255 255 / 0.92); margin: 0 0 var(--space-6); }
-  .cta-band__actions {
-    display: flex;
-    gap: var(--space-3);
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .cta-band__btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: var(--tap);
-    padding: var(--space-3) var(--space-6);
-    border-radius: var(--radius-pill);
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
-  }
-  .cta-band__btn:active { transform: scale(0.98); }
-  .cta-band__btn--primary { background: #fff; color: var(--brand-ink); }
-  .cta-band__btn--primary:hover { transform: translateY(-2px); background: var(--brand-soft); color: var(--brand-ink); }
-  .cta-band__btn--ghost { border: 2px solid rgb(255 255 255 / 0.85); color: #fff; }
-  .cta-band__btn--ghost:hover { background: rgb(255 255 255 / 0.16); transform: translateY(-2px); color: #fff; }
-
-  /* Scroll-reveal: hidden ONLY when <html class="js"> (set by BaseLayout).
-     Content is fully visible when JS is off. */
-  :global(html.js [data-reveal]) {
-    opacity: 0;
-    transform: translateY(16px);
-    transition:
-      opacity 0.6s ease,
-      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-  :global(html.js [data-reveal].is-visible) {
-    opacity: 1;
-    transform: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    :global(html.js [data-reveal]) { opacity: 1; transform: none; transition: none; }
-    .more-link, .cta-band__btn { transition: none; }
-    .more-link:hover, .cta-band__btn--primary:hover, .cta-band__btn--ghost:hover { transform: none; }
-  }
+  .demo-note { margin: 0 0 var(--space-4); }
+  .demo-note span { display: inline-block; font-weight: 600; color: #fff; background: var(--accent-strong); border-radius: var(--radius-pill); padding: var(--space-2) var(--space-5); }
 </style>

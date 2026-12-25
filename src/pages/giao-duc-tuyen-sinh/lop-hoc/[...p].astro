@@ -15,7 +15,7 @@ const rows = (Array.isArray(classesRaw) ? (classesRaw as unknown[]) : [])
 const cta = (await isVisible('/giao-duc-tuyen-sinh/dang-ky/')) ? '/giao-duc-tuyen-sinh/dang-ky/' : '/lien-he/';
 const accents = ['brand', 'accent', 'apple'] as const;
 ---
-<PageLayout title="Các lớp học" eyebrow="Giáo dục – Tuyển sinh" lead="Lớp học theo độ tuổi, sĩ số nhỏ để cô quan tâm từng bé.">
+<PageLayout title="Các lớp học" lead="Lớp học theo độ tuổi, sĩ số nhỏ để cô quan tâm từng bé.">
   <h2 class="sr-only">Danh sách lớp học</h2>
   <ul class="classes" role="list">
     {rows.map((c, i) => (

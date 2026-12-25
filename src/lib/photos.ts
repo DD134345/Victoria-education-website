@@ -60,7 +60,7 @@ export const classKey = (className: string): string => `lop-hoc/${slug(className
 
 /** Fixed homepage slots, listed on the dev checklist page /khung-anh/. */
 export const HOME_SLOTS = [
-  { key: 'home-hero', where: 'Trang chủ – ảnh lớn đầu trang', ratio: '4 / 3', shape: 'blob' },
+  { key: 'home-hero', where: 'Trang chủ – ảnh lớn đầu trang (dự phòng khi thiếu banners/gioi-thieu)', ratio: '4 / 3', shape: 'rounded' },
   { key: 'home-ly-do-1', where: 'Trang chủ – thẻ "Vì sao chọn" số 1', ratio: '4 / 3', shape: 'rounded' },
   { key: 'home-ly-do-2', where: 'Trang chủ – thẻ "Vì sao chọn" số 2', ratio: '4 / 3', shape: 'rounded' },
   { key: 'home-ly-do-3', where: 'Trang chủ – thẻ "Vì sao chọn" số 3', ratio: '4 / 3', shape: 'rounded' },
