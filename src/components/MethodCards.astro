@@ -173,7 +173,6 @@ const defaultIcons: Record<string, string> = {
     flex-direction: column;
     height: 100%;
     border: 1px solid transparent;
-    box-shadow: 0 2px 10px rgb(59 74 0 / 0.06);
     transition: box-shadow 0.25s ease, transform 0.25s ease;
   }
   .method-card--green { background: var(--brand-soft); border-color: var(--brand-tint); }
@@ -190,7 +189,7 @@ const defaultIcons: Record<string, string> = {
     .method-card--br { border-radius: 8px 24px 24px 24px; }
   }
   @media (max-width: 767px) {
-    .method-card { border-radius: 22px; }
+    .method-card { border-radius: var(--radius-md); }
   }
 
   .method-card__icon {

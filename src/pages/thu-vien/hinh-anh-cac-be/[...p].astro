@@ -5,6 +5,6 @@ import AlbumList from '../../../components/AlbumList.astro';
 import { onlyIf } from '../../../lib/nav';
 export const getStaticPaths = () => onlyIf('/thu-vien/hinh-anh-cac-be/');
 ---
-<PageLayout title="Hình ảnh các bé" eyebrow="Thư viện ảnh" lead="Hình ảnh các bé được đăng khi đã có sự đồng ý của phụ huynh.">
+<PageLayout title="Hình ảnh các bé" lead="Hình ảnh các bé được đăng khi đã có sự đồng ý của phụ huynh.">
   <AlbumList category="hinh-anh-cac-be" />
 </PageLayout>

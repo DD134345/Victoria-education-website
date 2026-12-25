@@ -15,21 +15,21 @@
   --accent-soft: #ffedec;
 
   /* Neutrals */
-  --surface: #fffdf9;
+  --surface: #ffffff;
   --surface-alt: var(--brand-soft);
   --ink: #1f2614;
   --muted: #5a6150;
   --focus: #c9303a;
 
   /* Type */
-  --font-heading: 'Baloo 2', 'Baloo 2 Fallback', system-ui, sans-serif;
+  --font-heading: 'Paytone One', 'Paytone One Fallback', system-ui, sans-serif;
   --font-body: 'Be Vietnam Pro', 'Be Vietnam Pro Fallback', system-ui, sans-serif;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem; /* 17px body */
   --text-lg: 1.25rem;
   --text-xl: 1.5rem;
-  --text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
-  --text-3xl: clamp(2.125rem, 1.6rem + 2.6vw, 3.25rem);
+  --text-2xl: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  --text-3xl: clamp(2.125rem, 1.4rem + 3.2vw, 3.75rem);
   --leading: 1.6;
   --leading-tight: 1.2;
 
@@ -46,13 +46,15 @@
   --space-16: 4rem;
   --space-24: 6rem;
 
-  /* Shape */
+  /* Shape: photos and panels use --radius-md, buttons use the pill. */
   --radius-sm: 0.5rem;
   --radius-md: 1rem;
-  --radius-lg: 1.5rem;
+  --radius-lg: 1rem;
   --radius-pill: 999px;
   --tap: 48px; /* minimum tap target */
-  --content: 72rem;
+  --content: 76rem;
+  --header: 72px; /* sticky header height */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --shadow: 0 6px 24px rgb(59 74 0 / 0.1);
 }
 
@@ -68,11 +70,10 @@
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: 'Baloo 2 Fallback';
+  font-family: 'Paytone One Fallback';
   src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold');
-  font-weight: 600 700;
-  size-adjust: 92.37%;
-  ascent-override: 116.70%;
-  descent-override: 56.73%;
+  size-adjust: 102.72%;
+  ascent-override: 108.35%;
+  descent-override: 27.55%;
   line-gap-override: 0%;
 }

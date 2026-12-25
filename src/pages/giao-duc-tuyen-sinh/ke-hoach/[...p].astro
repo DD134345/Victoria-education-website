@@ -38,11 +38,10 @@ const safeFile = (f?: string) => (f && f.startsWith('/') && !f.startsWith('//') 
   @media (min-width: 800px) { .plans { grid-template-columns: repeat(2, 1fr); } }
   .plan {
     padding: var(--space-5);
-    border-radius: 22px;
+    border-radius: var(--radius-md);
     background: #fff;
     border: 1px solid var(--brand-tint);
     border-top: 6px solid var(--apple);
-    box-shadow: 0 2px 10px rgb(59 74 0 / 0.06);
   }
   .plan__period { margin: 0 0 var(--space-1); font-size: var(--text-sm); font-weight: 600; color: var(--accent-ink); }
   .plan__title { margin-bottom: var(--space-2); }

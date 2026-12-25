@@ -28,7 +28,7 @@ const synced = entry.data.synced_at ? parseVnDate(entry.data.synced_at.slice(0, 
 ---
 <PageLayout title={entry.data.title} description={entry.data.description} lead={entry.data.description} narrow={!isParent}>
   <Prose><Content /></Prose>
-  {here === '/gioi-thieu/' && <FacilityGallery limit={6} heading="Cơ sở vật chất" />}
+  {here === '/gioi-thieu/' && <FacilityGallery limit={5} heading="Cơ sở vật chất" />}
   {isParent && children.length > 0 && (
     <ul class="kids" role="list">
       {children.map((c, i) => (

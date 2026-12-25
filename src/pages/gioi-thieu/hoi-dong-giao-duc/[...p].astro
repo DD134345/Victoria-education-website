@@ -8,7 +8,7 @@ export const getStaticPaths = () => onlyIf('/gioi-thieu/hoi-dong-giao-duc/');
 
 const people = (await getPublished('council')).map((p) => p.data).sort((a, b) => a.order - b.order);
 ---
-<PageLayout title="Hội đồng giáo dục" eyebrow="Giới thiệu" lead="Ban giám hiệu và hội đồng chuyên môn của nhà trường.">
+<PageLayout title="Hội đồng giáo dục" lead="Ban giám hiệu và hội đồng chuyên môn của nhà trường.">
   <h2 class="sr-only">Thành viên hội đồng</h2>
   <ul class="people" role="list">
     {people.map((p, i) => (

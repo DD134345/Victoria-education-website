@@ -14,7 +14,7 @@ const { group } = Astro.params;
 const { label } = Astro.props;
 const items = await getCurrentDisclosures(group);
 ---
-<PageLayout title={label} eyebrow="Công khai" description={`Công khai: ${label}.`}>
+<PageLayout title={label} description={`Công khai: ${label}.`}>
   {items.length === 0 ? (
     <p class="pending" data-reveal>Đang cập nhật. Nhà trường sẽ công bố nội dung này theo đúng thời hạn quy định.</p>
   ) : (
@@ -34,7 +34,7 @@ const items = await getCurrentDisclosures(group);
   .items { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); max-width: 56rem; }
   .pending {
     padding: var(--space-6);
-    border-radius: 22px;
+    border-radius: var(--radius-md);
     background: var(--accent-soft);
     color: var(--accent-ink);
     font-weight: 600;

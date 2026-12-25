@@ -1,0 +1,41 @@
+---
+// Bunting: the string of little flags that hangs over the school yard. Flat brand
+// colours, each flag swings from its own corner of the string (transform only,
+// stopped by the reduced-motion block in global.css). Decorative.
+interface Props { class?: string }
+const { class: extra } = Astro.props;
+const SPAN = 360;
+const DIP = 26;
+const SPANS = 8;
+const PER_SPAN = 7;
+const colours = ['var(--accent-strong)', '#fff', 'var(--apple)', 'var(--accent)', 'var(--brand-tint)'];
+const y = (t: number) => 4 + 4 * DIP * t * (1 - t);
+const flags = Array.from({ length: SPANS * PER_SPAN }, (_, i) => {
+  const t = ((i % PER_SPAN) + 0.5) / PER_SPAN;
+  return {
+    x: Math.round((Math.floor(i / PER_SPAN) + t) * SPAN),
+    y: +y(t).toFixed(1),
+    fill: colours[i % colours.length],
+    delay: -((i * 0.37) % 3.2).toFixed(2),
+  };
+});
+const string = `M0 4${Array.from({ length: SPANS }, (_, i) => ` Q${(i + 0.5) * SPAN} ${4 + 2 * DIP} ${(i + 1) * SPAN} 4`).join('')}`;
+const width = SPAN * SPANS;
+---
+<svg class:list={['bunting', extra]} viewBox={`0 0 ${width} 76`} width={width} height="76" aria-hidden="true" focusable="false">
+  <path d={string} fill="none" stroke="#fff" stroke-width="2" />
+  {flags.map((f) => (
+    <g transform={`translate(${f.x} ${f.y})`}>
+      <path class="bunting__flag" d="M-15 0H15L0 34Z" fill={f.fill} style={`animation-delay:${f.delay}s`} />
+    </g>
+  ))}
+</svg>
+
+<style>
+  .bunting { display: block; height: 76px; max-width: none; pointer-events: none; }
+  .bunting__flag { transform-origin: 0 0; animation: bunting-swing 3.2s ease-in-out infinite; }
+  @keyframes bunting-swing {
+    0%, 100% { transform: rotate(-7deg) skewX(-3deg); }
+    50% { transform: rotate(8deg) skewX(4deg); }
+  }
+</style>

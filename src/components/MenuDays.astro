@@ -1,0 +1,69 @@
+---
+// Homepage menu: one day open at a time (native <details name>, no script).
+// The full printable table stays on /giao-duc-tuyen-sinh/thuc-don/.
+import PhotoFrame from './PhotoFrame.astro';
+import { formatVnDate, parseVnDate } from '../lib/dates';
+
+interface Day { date: string; breakfast: string; lunch: string; afternoon: string; snack?: string }
+interface Props { weekStart: Date; days: Day[]; href?: string }
+const { weekStart, days, href } = Astro.props;
+const WEEKDAYS = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+const label = (d: string) => {
+  const [dd, mm, yyyy] = d.split('/').map(Number);
+  return parseVnDate(d) ? `${WEEKDAYS[new Date(Date.UTC(yyyy, mm - 1, dd)).getUTCDay()]}, ${d.slice(0, 5)}` : d;
+};
+const dishes = (s?: string) => (s ?? '').split(';').map((x) => x.trim()).filter(Boolean).join(', ');
+const meals = (d: Day) => [
+  ['Bữa sáng', dishes(d.breakfast)], ['Bữa trưa', dishes(d.lunch)],
+  ['Bữa chiều', dishes(d.afternoon)], ['Bữa phụ', dishes(d.snack)],
+].filter(([, v]) => v);
+---
+<section class="menu" aria-labelledby="menu-heading">
+  <div class="container menu__inner">
+    <div class="menu__photo" data-reveal="wipe"><PhotoFrame photoKey="hoat-dong/be-tu-xuc-com" alt="Bé tự xúc ăn bữa trưa" ratio="4 / 5" sizes="(min-width: 900px) 460px, 100vw" /></div>
+    <div>
+      <h2 id="menu-heading">Bé ăn gì ở trường?</h2>
+      <p class="menu__week">Thực đơn tuần từ {formatVnDate(weekStart)}</p>
+      <div class="menu__days">
+        {days.map((d, i) => (
+          <details name="menu-day" open={i === 0}>
+            <summary>{label(d.date)}</summary>
+            <dl>{meals(d).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          </details>
+        ))}
+      </div>
+      {href && <a class="btn btn--outline" href={href}>Xem và in thực đơn</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .menu { background: var(--brand-soft); }
+  .menu__inner { display: grid; gap: var(--space-8); padding: clamp(4rem, 9vw, 7rem) 0; }
+  .menu__photo { max-height: 22rem; overflow: hidden; border-radius: var(--radius-md); }
+  .menu__week { color: var(--muted); }
+  .menu h2 { margin-bottom: var(--space-2); }
+  .menu__days { margin: var(--space-6) 0; border-bottom: 2px solid var(--brand-tint); }
+  details { border-top: 2px solid var(--brand-tint); }
+  summary {
+    display: flex; justify-content: space-between; align-items: center;
+    min-height: 56px; cursor: pointer; list-style: none;
+    font-family: var(--font-heading); font-size: var(--text-lg); color: var(--brand-ink);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 1.75rem; line-height: 1; color: var(--accent-strong); transition: transform 0.3s var(--ease-out); }
+  details[open] summary::after { transform: rotate(45deg); }
+  dl { margin: 0; padding-bottom: var(--space-5); display: grid; gap: var(--space-3); }
+  dl div { display: grid; grid-template-columns: 6rem 1fr; gap: var(--space-3); }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  @supports (interpolate-size: allow-keywords) {
+    details { interpolate-size: allow-keywords; }
+    details::details-content { height: 0; overflow: clip; transition: height 0.35s var(--ease-out), content-visibility 0.35s allow-discrete; }
+    details[open]::details-content { height: auto; }
+  }
+  @media (min-width: 900px) {
+    .menu__inner { grid-template-columns: 2fr 3fr; gap: var(--space-16); align-items: start; }
+    .menu__photo { max-height: none; position: sticky; top: calc(var(--header) + var(--space-6)); }
+  }
+</style>

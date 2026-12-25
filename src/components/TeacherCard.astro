@@ -30,14 +30,14 @@ const folderPhoto = teacher.photo_consent && hasPhoto(key);
 
 <article class="teacher-card teacher-card--{variant}">
   {folderPhoto ? (
-    <PhotoFrame photoKey={key} alt={`Giáo viên ${teacher.name}`} shape="portrait" decorate={false}
+    <PhotoFrame photoKey={key} alt={`Giáo viên ${teacher.name}`} shape="portrait"
       sizes="(min-width: 1024px) 280px, 80vw" class="teacher-card__frame" />
   ) : teacher.photo && teacher.photo_consent ? (
     <div class="teacher-card__photo">
       <Image src={teacher.photo} alt={`Giáo viên ${teacher.name}`} width={320} height={400} loading="lazy" />
     </div>
   ) : import.meta.env.DEV ? (
-    <PhotoFrame photoKey={key} shape="portrait" decorate={false} sizes="280px" class="teacher-card__frame" />
+    <PhotoFrame photoKey={key} shape="portrait" sizes="280px" class="teacher-card__frame" />
   ) : null}
   <div class="teacher-card__content">
     <header class="teacher-card__header">

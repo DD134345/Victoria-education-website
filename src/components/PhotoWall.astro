@@ -1,0 +1,74 @@
+---
+// Two rows of real photos that slide past each other as the page scrolls (CSS
+// scroll-driven animation, no script). Browsers without it, phones, and visitors
+// who prefer reduced motion get two rows to swipe or scroll sideways instead.
+import { Picture } from 'astro:assets';
+import { photosIn, altFor } from '../lib/photos';
+import { isVisible } from '../lib/nav';
+
+const pick = (folder: string) =>
+  photosIn(folder).map((p) => ({ ...p, alt: altFor(p.key, 'Một góc trường Newton') }));
+const places = pick('co-so-vat-chat');
+const moments = pick('hoat-dong').filter((p) => !/thay-giao-va-cac-be|be-tu-xuc-com/.test(p.key));
+const rows = [moments, places].map((r) => r.slice(0, 8)).filter((r) => r.length > 2);
+const galleryHref = (await isVisible('/thu-vien/co-so-vat-chat/')) ? '/thu-vien/co-so-vat-chat/' : '';
+---
+{rows.length > 0 && (
+  <section class="wall" aria-labelledby="wall-heading">
+    <div class="container wall__head">
+      <h2 id="wall-heading">Ở trường, bé làm gì?</h2>
+      {galleryHref && <a class="btn btn--outline" href={galleryHref}>Xem cơ sở vật chất</a>}
+    </div>
+    <div class="wall__rows">
+      {rows.map((row, r) => (
+        <div class="wall__row" tabindex="0" role="group" aria-label={r === 0 ? 'Ảnh hoạt động của bé' : 'Ảnh khuôn viên trường'}>
+          <ul class:list={['wall__track', { 'wall__track--back': r % 2 }]} role="list">
+            {row.map((p) => (
+              <li>
+                <figure>
+                  <Picture src={p.src} alt={p.alt} formats={['avif', 'webp']} widths={[480, 800, 1100]}
+                    sizes="(min-width: 768px) 460px, 78vw" loading="lazy" class="wall__img" />
+                  <figcaption aria-hidden="true">{p.alt}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .wall { padding: clamp(4rem, 9vw, 7rem) 0; overflow: clip; }
+  .wall__head { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: end; justify-content: space-between; margin-bottom: var(--space-8); }
+  .wall__head h2 { margin: 0; }
+  .wall__rows { display: grid; gap: var(--space-8); }
+  .wall__row { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .wall__row::-webkit-scrollbar { display: none; }
+  .wall__track { list-style: none; margin: 0; padding: 0 var(--space-4); display: flex; gap: var(--space-4); width: max-content; }
+  .wall__track li { scroll-snap-align: center; }
+  figure { margin: 0; }
+  .wall__track :global(.wall__img) {
+    width: min(78vw, 28rem);
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+  }
+  figcaption { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--muted); }
+
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .wall { view-timeline: --wall block; }
+      .wall__row { overflow: visible; }
+      .wall__track {
+        animation: wall-drift linear both;
+      }
+      /* Separate rule on purpose: the CSS minifier folds the timeline into the
+         shorthand above when they share a rule, which browsers reject. */
+      .wall__rows .wall__track { animation-timeline: --wall; }
+      .wall__track--back { animation-direction: reverse; }
+    }
+  }
+  @keyframes wall-drift { from { transform: none; } to { transform: translateX(calc(100vw - 100%)); } }
+</style>

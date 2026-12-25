@@ -17,7 +17,7 @@ const { Content } = await render(entry);
 const d = entry.data;
 const valid = !d.valid_until || d.valid_until >= todayVn();
 ---
-<PageLayout title={d.title} description={d.summary} eyebrow="Thông báo" tone="pink" narrow>
+<PageLayout title={d.title} description={d.summary} tone="pink" narrow>
   <dl class="notice-meta">
     <div><dt>Ngày đăng</dt><dd><time datetime={d.date.toISOString()}>{formatVnDate(d.date)}</time></dd></div>
     {d.valid_until && (
