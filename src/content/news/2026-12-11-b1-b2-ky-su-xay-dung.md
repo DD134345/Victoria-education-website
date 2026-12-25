@@ -4,7 +4,9 @@ date: 2026-12-11
 summary: "Các bạn nhỏ Mẫu giáo nhỡ B1 và B2 hóa thân thành kỹ sư xây dựng, tự lên ý tưởng và cùng nhau lắp ghép mô hình."
 category: hoc-tap
 lang: vi
-approved: false
+approved: true
+approved_by: newtonthanhha@gmail.com
+approved_at: "25/12/2026 11:51"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
 ---

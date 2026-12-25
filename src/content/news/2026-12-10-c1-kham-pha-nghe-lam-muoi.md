@@ -4,7 +4,9 @@ date: 2026-12-10
 summary: "Các bạn nhỏ lớp C1 (3 - 4 tuổi) khám phá nghề làm muối qua mô hình sinh động về cánh đồng muối và công việc của diêm dân."
 category: hoc-tap
 lang: vi
-approved: false
+approved: true
+approved_by: newtonthanhha@gmail.com
+approved_at: "25/12/2026 11:51"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
 ---

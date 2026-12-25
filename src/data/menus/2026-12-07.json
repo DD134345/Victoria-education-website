@@ -16,6 +16,8 @@
       "snack": "Thanh long"
     }
   ],
-  "approved": false,
+  "approved": true,
+  "approved_by": "newtonthanhha@gmail.com",
+  "approved_at": "25/12/2026 11:51",
   "source": "fanpage"
 }
