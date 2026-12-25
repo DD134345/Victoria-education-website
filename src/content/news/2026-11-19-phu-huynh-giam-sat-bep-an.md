@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "03/12/2026 20:20"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-11-19-phu-huynh-giam-sat-bep-an-1.jpg
+cover_alt: "Thịt, bí đỏ và cà rốt tươi được kiểm tra trong bếp trường"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-11-19-phu-huynh-giam-sat-bep-an-2.jpg
+    alt: "Phụ huynh cùng tổ bếp sơ chế thực phẩm"
+  - src: /src/assets/news/2026-11-19-phu-huynh-giam-sat-bep-an-3.jpg
+    alt: "Phụ huynh xem khâu chế biến trong bếp"
 ---
 
 Nhằm tăng cường công khai, minh bạch và phối hợp giữa gia đình với nhà trường, Trường Mầm non Newton tổ chức **kiểm tra, giám sát an toàn thực phẩm và quy trình vận hành bếp ăn bán trú**.

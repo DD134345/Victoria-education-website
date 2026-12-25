@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "16/11/2026 20:00"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-07-20-open-house-lop-quoc-te-sun-1.jpg
+cover_alt: "Cô giáo và các bé lớp Sun trong giờ học, phụ huynh ngồi dự phía sau"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-07-20-open-house-lop-quoc-te-sun-2.jpg
+    alt: "Các bé lớp Sun giơ tay phát biểu"
+  - src: /src/assets/news/2026-07-20-open-house-lop-quoc-te-sun-3.jpg
+    alt: "Phụ huynh dự giờ lớp Quốc tế Sun"
 ---
 
 Lớp **Quốc tế Sun** chào đón ba mẹ đến dự giờ trực tiếp tiết học **Buttercup** – chương trình tiếng Anh của hệ quốc tế Newton.

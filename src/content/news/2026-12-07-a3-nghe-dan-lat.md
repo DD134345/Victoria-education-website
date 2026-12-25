@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "25/12/2026 14:30"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-12-07-a3-nghe-dan-lat-1.jpg
+cover_alt: "Các bé A3 đan nan giấy nhiều màu quanh bàn tròn"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-12-07-a3-nghe-dan-lat-2.jpg
+    alt: "Các bé cùng đan những tấm nan đỏ"
+  - src: /src/assets/news/2026-12-07-a3-nghe-dan-lat-3.jpg
+    alt: "Góc giới thiệu nghề đan lát trên sân cỏ"
 ---
 
 Từ những sợi nan mộc mạc, biết bao chiếc giỏ, chiếc rổ thân quen đã được tạo nên. Các bạn nhỏ lớp Mẫu giáo lớn **A3** (5 - 6 tuổi) đã trở thành những **"nghệ nhân nhí"**, khám phá nét đẹp của **nghề đan lát** truyền thống.

@@ -1,0 +1,27 @@
+/* Festive themes for news posts. A theme only swaps the page's design tokens, so every
+   component keeps working. Pairs are checked by scripts/verify-contrast.mjs. */
+[data-theme='giang-sinh'] {
+  --brand: #1b6b45;
+  --brand-ink: #0f3d2e;
+  --brand-soft: #e9f4ee;
+  --brand-tint: #c6e2d2;
+  --accent-ink: #a3212c;
+  --festive-field: #0f3d2e;
+  --festive-title: #ffffff;
+  --festive-text: #dcefe4;
+  --festive-ground: #ffffff;
+}
+[data-theme='tet'] {
+  --brand: #b5161f;
+  --brand-ink: #8f1018;
+  --brand-soft: #fff3d6;
+  --brand-tint: #ffdf8f;
+  --accent-ink: #b5161f;
+  --festive-field: #ffcb45;
+  --festive-title: #8f1018;
+  --festive-text: #5c1a10;
+  --festive-ground: #b5161f;
+}
+
+/* "Dừng hiệu ứng" on a festive page. */
+.motion-paused *, .motion-paused *::before, .motion-paused *::after { animation-play-state: paused !important; }

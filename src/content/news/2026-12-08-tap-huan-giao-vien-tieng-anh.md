@@ -9,6 +9,12 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "25/12/2026 14:30"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-12-08-tap-huan-giao-vien-tieng-anh-1.jpg
+cover_alt: "Giáo viên tham gia buổi tập huấn tiếng Anh mầm non chụp ảnh lưu niệm"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-12-08-tap-huan-giao-vien-tieng-anh-2.jpg
+    alt: "Các cô giáo trao đổi trong buổi tập huấn"
 ---
 
 Giáo dục tiếng Anh ở bậc mầm non không chỉ giúp trẻ làm quen với ngôn ngữ mới mà còn cần khơi gợi hứng thú, hình thành phản xạ giao tiếp và nền tảng tiếp nhận ngôn ngữ tự nhiên.

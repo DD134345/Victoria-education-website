@@ -6,6 +6,9 @@ import PageLayout from '../../layouts/PageLayout.astro';
 import Prose from '../../components/Prose.astro';
 import { getNews, entrySlug, NEWS_CATEGORIES } from '../../lib/entries';
 import { formatVnDate } from '../../lib/dates';
+import { postPhoto } from '../../lib/post-photo';
+import { themeOf, sceneTransition } from '../../lib/themes';
+import Bunting from '../../components/Bunting.astro';
 
 export async function getStaticPaths() {
   const news = await getNews();
@@ -17,23 +20,37 @@ export async function getStaticPaths() {
 const { entry, newer, older } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
+const theme = themeOf(d.theme);
+const pic = postPhoto(d);
+const gallery = d.photos ?? [];
 ---
-<PageLayout title={d.title} description={d.summary} narrow>
+<PageLayout title={d.title} description={d.summary} narrow theme={theme} sceneName={theme && sceneTransition(entrySlug(entry))}>
   <article class="article">
     <p class="article__meta">
       <time datetime={d.date.toISOString()}>Ngày đăng: {formatVnDate(d.date)}</time>, mục {NEWS_CATEGORIES[d.category]}
     </p>
     {d.summary && <p class="article__summary">{d.summary}</p>}
-    {d.cover && (
-      <Image class="article__cover" src={d.cover} alt={d.cover_alt ?? ''} widths={[480, 800, 1200]}
-        sizes="(min-width: 50rem) 50rem, 100vw" loading="eager" fetchpriority="high" />
+    {pic && (
+      <figure class="article__figure">
+        <Image class:list={['article__cover', { 'article__cover--tall': pic.src.height > pic.src.width }]} src={pic.src} alt={pic.alt} widths={[480, 800, 1200]}
+          sizes="(min-width: 50rem) 46rem, 100vw" loading="eager" fetchpriority="high" />
+        {pic.archive && <figcaption>Ảnh tư liệu của trường: {pic.alt}</figcaption>}
+      </figure>
     )}
     <Prose><Content /></Prose>
+    {gallery.length > 0 && (
+      <ul class:list={['article__gallery', `article__gallery--${Math.min(gallery.length, 3)}`]} role="list" aria-label="Ảnh của bài viết">
+        {gallery.map((p) => (
+          <li><Image src={p.src} alt={p.alt} widths={[400, 800]} sizes="(min-width: 700px) 24rem, 50vw" loading="lazy" /></li>
+        ))}
+      </ul>
+    )}
     {d.fb_url && (
       <p class="article__source"><a href={d.fb_url} rel="noopener">Xem bài gốc trên Fanpage</a></p>
     )}
   </article>
 
+  {theme && <div class="article__string"><Bunting theme={theme} /></div>}
   <nav class="article-nav" aria-label="Bài viết khác">
     {newer && <a class="article-nav__link" href={`/tin-tuc/${entrySlug(newer)}/`} rel="prev"><span>Bài mới hơn</span>{newer.data.title}</a>}
     {older && <a class="article-nav__link article-nav__link--older" href={`/tin-tuc/${entrySlug(older)}/`} rel="next"><span>Bài trước đó</span>{older.data.title}</a>}
@@ -47,8 +64,17 @@ const d = entry.data;
   .article :global(.article__cover) {
     width: 100%;
     border-radius: var(--radius-md);
-    margin: var(--space-6) 0;
   }
+  /* Portrait photos keep their whole height but do not fill several screens. */
+  .article :global(.article__cover--tall) { width: auto; max-width: 100%; max-height: 44rem; }
+  .article__figure { margin: var(--space-6) 0; }
+  .article__figure figcaption { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--muted); }
+  .article__gallery { list-style: none; margin: var(--space-8) 0 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .article__gallery--1 { grid-template-columns: 1fr; }
+  .article__gallery :global(img) { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); }
+  @media (max-width: 699px) { .article__gallery li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  @media (min-width: 700px) { .article__gallery--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .article__gallery--3 :global(img) { aspect-ratio: 1; } }
+  .article__string { overflow: hidden; max-width: 722px !important; /* two whole spans of the string */ margin-top: var(--space-10); }
   .article__source { margin-top: var(--space-8); }
   .article-nav {
     display: grid;

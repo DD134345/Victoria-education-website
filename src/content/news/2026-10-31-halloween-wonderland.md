@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "16/11/2026 15:55"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-10-31-halloween-wonderland-1.jpg
+cover_alt: "Các bé hóa trang biểu diễn trên sân khấu Halloween"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-10-31-halloween-wonderland-2.jpg
+    alt: "Các bé trong trang phục hóa trang chụp ảnh cùng nhau"
+  - src: /src/assets/news/2026-10-31-halloween-wonderland-3.jpg
+    alt: "Các bé nhảy múa trước cổng Halloween"
 ---
 
 Mùa Halloween tại Trường Mầm non Newton biến sân trường thành một thế giới thần tiên đầy màu sắc. Các bạn nhỏ hoá thân thành những nhân vật đáng yêu và nhân vật cổ tích.

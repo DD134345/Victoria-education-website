@@ -9,6 +9,16 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "03/12/2026 20:20"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-11-17-da-ngoai-canh-buom-xanh-1.jpg
+cover_alt: "Các bé chụp ảnh tại khu trải nghiệm Cánh Buồm Xanh"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-11-17-da-ngoai-canh-buom-xanh-2.jpg
+    alt: "Các bé bên phông chào mừng Ngày Nhà giáo Việt Nam"
+  - src: /src/assets/news/2026-11-17-da-ngoai-canh-buom-xanh-3.jpg
+    alt: "Các bé xem ông đồ viết thư pháp"
+  - src: /src/assets/news/2026-11-17-da-ngoai-canh-buom-xanh-4.jpg
+    alt: "Các bé làm quen với chú dê"
 ---
 
 Các bạn nhỏ Newton Kindergarten đã đến **Trang trại giáo dục Cánh Buồm Xanh** (Ninh Hiệp, Gia Lâm, Hà Nội) trong chuyến dã ngoại chủ đề **"Sắc màu tri ân - Ươm mầm tương lai"**.

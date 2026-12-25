@@ -9,6 +9,7 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "25/12/2026 14:30"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+library_photo: banners/giao-duc-tuyen-sinh
 ---
 
 Trong **tháng 12 và tháng 01**, Trường Mầm non Newton - Hệ thống giáo dục Victoria Kindergarten dành tặng các con lì xì xuân mới:

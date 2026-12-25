@@ -5,6 +5,7 @@ summary: "Bài mẫu. Đổi approved thành true khi đã được duyệt."
 lang: vi
 approved: false
 source: manual
+library_photo: co-so-vat-chat/01-toa-nha-chinh-cua-truong
 ---
 
 Nội dung mẫu — thay bằng thông tin thật của trường.

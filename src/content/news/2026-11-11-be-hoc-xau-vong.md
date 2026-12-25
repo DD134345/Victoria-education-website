@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "16/11/2026 15:55"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-11-11-be-hoc-xau-vong-1.jpg
+cover_alt: "Các bé nhà trẻ xâu vòng cùng hai cô giáo"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-11-11-be-hoc-xau-vong-2.jpg
+    alt: "Cô giáo hướng dẫn các bé xâu hạt"
+  - src: /src/assets/news/2026-11-11-be-hoc-xau-vong-3.jpg
+    alt: "Một bé trai xâu hạt gỗ nhiều màu"
 ---
 
 Ở độ tuổi **12 – 24 tháng**, các bé đang phát triển mạnh về vận động và giác quan. Với những hạt vòng nhiều màu và sợi dây nhỏ, các bé nhà trẻ tập cầm, nắm, quan sát lỗ xâu và luồn dây qua từng hạt.

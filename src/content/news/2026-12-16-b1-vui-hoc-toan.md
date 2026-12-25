@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "25/12/2026 14:30"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-12-16-b1-vui-hoc-toan-1.jpg
+cover_alt: "Hai bé B1 xếp khối gỗ theo số 6 và số 5"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-12-16-b1-vui-hoc-toan-2.jpg
+    alt: "Các bé ngồi quanh vòng khối gỗ nhiều màu"
+  - src: /src/assets/news/2026-12-16-b1-vui-hoc-toan-3.jpg
+    alt: "Hai bé giơ thẻ số 8 và số 7"
 ---
 
 **Học mà chơi, chơi mà học!** Những giờ học Toán của các bạn nhỏ lớp Mẫu giáo nhỡ **B1** luôn tràn ngập tiếng cười.

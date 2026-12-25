@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "25/12/2026 11:51"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-12-11-b1-b2-ky-su-xay-dung-1.jpg
+cover_alt: "Các bé B1 và B2 xếp gỗ làm công trình trên sân cỏ"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-12-11-b1-b2-ky-su-xay-dung-2.jpg
+    alt: "Các bé ghép đường đi bằng khối gỗ"
+  - src: /src/assets/news/2026-12-11-b1-b2-ky-su-xay-dung-3.jpg
+    alt: "Công trình của các bé hoàn thiện dần"
 ---
 
 Trong chủ đề **khám phá nghề nghiệp** tuần này, các bạn nhỏ lớp Mẫu giáo nhỡ **B1** và **B2** đã hóa thân thành những **kỹ sư xây dựng** nhí.

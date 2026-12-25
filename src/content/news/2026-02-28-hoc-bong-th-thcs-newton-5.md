@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "16/11/2026 20:00"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-02-28-hoc-bong-th-thcs-newton-5-1.jpg
+cover_alt: "Bé trò chuyện với cô giáo trong buổi phỏng vấn học bổng"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-02-28-hoc-bong-th-thcs-newton-5-2.jpg
+    alt: "Cô giáo phỏng vấn một bé gái tại bàn"
+  - src: /src/assets/news/2026-02-28-hoc-bong-th-thcs-newton-5-3.jpg
+    alt: "Các bé làm bài cùng thầy cô trong phòng phỏng vấn"
 ---
 
 Nhà trường chúc mừng các con học sinh sinh năm 2020 của Trường Mầm non Newton đã xuất sắc **chinh phục học bổng tài năng của Trường TH&THCS Newton 5**.

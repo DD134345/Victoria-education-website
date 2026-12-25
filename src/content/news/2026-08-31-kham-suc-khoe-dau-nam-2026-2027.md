@@ -9,6 +9,9 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "16/11/2026 20:00"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-08-31-kham-suc-khoe-dau-nam-2026-2027-1.jpg
+cover_alt: "Bác sĩ trò chuyện với một bé tại bàn khám sức khỏe"
+photos_consent_checked: true
 ---
 
 Trường Mầm non Newton phối hợp với **Trạm Y tế xã Bình Minh** tổ chức khám sức khỏe đầu năm học 2026 – 2027 cho học sinh toàn trường.

@@ -9,6 +9,7 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "03/12/2026 20:20"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+library_photo: hoat-dong/co-doc-sach-cung-be
 ---
 
 Nhân Ngày Nhà giáo Việt Nam 20/11, các em bé **lớp Quốc tế Sun** cùng nhau gửi đến thầy cô những **lời chúc yêu thương bằng tiếng Anh**.

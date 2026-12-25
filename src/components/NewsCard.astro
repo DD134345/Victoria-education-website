@@ -3,6 +3,9 @@
 // has one. The whole row is the link target. Only approved entries reach this.
 import { Image } from 'astro:assets';
 import { formatVnDate } from '../lib/dates';
+import { postPhoto } from '../lib/post-photo';
+import { themeOf, sceneTransition } from '../lib/themes';
+import SchoolScene from './festive/SchoolScene.astro';
 
 interface Props {
   entry: {
@@ -13,6 +16,8 @@ interface Props {
       category: 'su-kien' | 'hoc-tap' | 'dinh-duong' | 'tuyen-sinh';
       cover?: ImageMetadata;
       cover_alt?: string;
+      library_photo?: string;
+      theme?: string;
       slug: string;
     };
   };
@@ -23,17 +28,24 @@ interface Props {
 const { entry, href } = Astro.props;
 const { data } = entry;
 const url = href === undefined ? `/tin-tuc/${data.slug}/` : href;
+const pic = postPhoto(data);
+const theme = themeOf(data.theme);
 const [day, month, year] = formatVnDate(data.date).split('/');
 const CATEGORY = { 'su-kien': 'Sự kiện', 'hoc-tap': 'Học tập', 'dinh-duong': 'Dinh dưỡng', 'tuyen-sinh': 'Tuyển sinh' };
 ---
-<article class="news">
+<article class:list={['news', { 'news--festive': theme }]} data-theme={theme}>
   <time class="news__date" datetime={data.date.toISOString()}><b>{day}</b><span>{` / ${month}`}<i>{`/${year}`}</i></span></time>
   <div class="news__text">
     <h3>{url ? <a href={url}>{data.title}</a> : data.title}</h3>
     {data.summary && <p>{data.summary}</p>}
     <span class="news__cat">{CATEGORY[data.category]}</span>
   </div>
-  {data.cover && <Image src={data.cover} alt={data.cover_alt || ''} widths={[320, 640]} sizes="(min-width: 700px) 220px, 100vw" loading="lazy" class="news__cover" />}
+  {(pic || theme) && (
+    <div class="news__pic">
+      {pic && <Image src={pic.src} alt={pic.alt} widths={[320, 640]} sizes="(min-width: 700px) 220px, 100vw" loading="lazy" class="news__cover" />}
+      {theme && <div class:list={['news__scene', { 'news__scene--badge': pic }]}><SchoolScene theme={theme} still style={`view-transition-name: ${sceneTransition(data.slug)}`} /></div>}
+    </div>
+  )}
 </article>
 
 <style>
@@ -61,9 +73,15 @@ const CATEGORY = { 'su-kien': 'Sự kiện', 'hoc-tap': 'Học tập', 'dinh-duo
   }
   .news__cat { font-size: var(--text-sm); color: var(--brand); font-weight: 500; }
   .news :global(.news__cover) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-md); }
+  /* Festive posts: the dressed school, alone or as a small stamp on the photo. */
+  .news__pic { position: relative; }
+  .news__scene { background: linear-gradient(var(--festive-ground), var(--festive-ground)) 0 100% / 100% 10% no-repeat var(--festive-field); border-radius: var(--radius-md); overflow: hidden; aspect-ratio: 3 / 2; display: grid; align-items: end; }
+  /* White snow would melt into the white page, so the small picture gets tinted snow. */
+  .news[data-theme='giang-sinh'] .news__scene { --scene-ground: #d5e8de; --festive-ground: #d5e8de; }
+  .news__scene--badge { position: absolute; right: -8px; bottom: -8px; width: 44%; border: 3px solid #fff; border-radius: var(--radius-sm); }
   @media (min-width: 700px) {
     .news { grid-template-columns: 9.5rem minmax(0, 1fr) auto; }
     .news__date { padding-top: 2px; }
-    .news :global(.news__cover) { width: 220px; }
+    .news__pic { width: 220px; }
   }
 </style>

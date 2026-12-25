@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "03/12/2026 20:20"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-12-02-du-gio-cap-he-thong-1.jpg
+cover_alt: "Các cô giáo trong Hệ thống dự giờ cùng các bé"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-12-02-du-gio-cap-he-thong-2.jpg
+    alt: "Cô giáo và một bé gái đập tay trong giờ học"
+  - src: /src/assets/news/2026-12-02-du-gio-cap-he-thong-3.jpg
+    alt: "Cả lớp chăm chú theo dõi cô giáo"
 ---
 
 Đội ngũ **giáo viên tiếng Anh** của Trường Mầm non Newton đã dự giờ một tiết học tại **lớp Pinky - Trường Mầm non Victoria Thăng Long**, nhằm trao đổi kinh nghiệm và thống nhất định hướng triển khai chương trình tiếng Anh theo tiêu chuẩn của Hệ thống giáo dục Victoria Kindergarten.

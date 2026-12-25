@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "16/11/2026 20:00"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-05-30-le-truong-thanh-2026-1.jpg
+cover_alt: "Các bé mặc áo cử nhân trong Lễ tổng kết và Lễ trưởng thành khối Mẫu giáo lớn"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-05-30-le-truong-thanh-2026-2.jpg
+    alt: "Cô giáo và các bé trên sân khấu Lễ trưởng thành"
+  - src: /src/assets/news/2026-05-30-le-truong-thanh-2026-3.jpg
+    alt: "Các bé áo cử nhân bên phụ huynh trước sân khấu"
 ---
 
 Sáng **thứ Bảy, 30/05/2026**, Trường Mầm non Newton tổ chức **Lễ trưởng thành** cho các bạn nhỏ khối Mẫu giáo lớn.

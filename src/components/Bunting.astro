@@ -2,13 +2,15 @@
 // Bunting: the string of little flags that hangs over the school yard. Flat brand
 // colours, each flag swings from its own corner of the string (transform only,
 // stopped by the reduced-motion block in global.css). Decorative.
-interface Props { class?: string }
-const { class: extra } = Astro.props;
+import type { ThemeKey } from '../lib/themes';
+interface Props { class?: string; theme?: ThemeKey }
+const { class: extra, theme } = Astro.props;
 const SPAN = 360;
 const DIP = 26;
 const SPANS = 8;
 const PER_SPAN = 7;
-const colours = ['var(--accent-strong)', '#fff', 'var(--apple)', 'var(--accent)', 'var(--brand-tint)'];
+// A festive string carries light bulbs (Christmas) or lucky envelopes (Tet) instead of flags.
+const colours = theme === 'giang-sinh' ? ['#d8313b', '#f2b705', '#2c8c52', '#5d95ab'] : theme === 'tet' ? ['#d5202b', '#b5161f'] : ['var(--accent-strong)', '#fff', 'var(--apple)', 'var(--accent)', 'var(--brand-tint)'];
 const y = (t: number) => 4 + 4 * DIP * t * (1 - t);
 const flags = Array.from({ length: SPANS * PER_SPAN }, (_, i) => {
   const t = ((i % PER_SPAN) + 0.5) / PER_SPAN;
@@ -23,10 +25,16 @@ const string = `M0 4${Array.from({ length: SPANS }, (_, i) => ` Q${(i + 0.5) * S
 const width = SPAN * SPANS;
 ---
 <svg class:list={['bunting', extra]} viewBox={`0 0 ${width} 76`} width={width} height="76" aria-hidden="true" focusable="false">
-  <path d={string} fill="none" stroke="#fff" stroke-width="2" />
+  <path d={string} fill="none" stroke={theme ? 'var(--brand-ink)' : '#fff'} stroke-width="2" />
   {flags.map((f) => (
     <g transform={`translate(${f.x} ${f.y})`}>
-      <path class="bunting__flag" d="M-15 0H15L0 34Z" fill={f.fill} style={`animation-delay:${f.delay}s`} />
+      {theme === 'giang-sinh' ? (
+        <g class="bunting__flag" style={`animation-delay:${f.delay}s`}><path d="M-5 0H5V9H-5Z" fill="var(--brand-ink)" /><path d="M-6 8H6Q14 22 0 34Q-14 22-6 8Z" fill={f.fill} /></g>
+      ) : theme === 'tet' ? (
+        <g class="bunting__flag" style={`animation-delay:${f.delay}s`}><path d="M-12 0H12V36H-12Z" fill={f.fill} /><path d="M-12 0H12L0 13Z" fill="#8f1018" /><circle cy="20" r="6" fill="#ffcb45" /></g>
+      ) : (
+        <path class="bunting__flag" d="M-15 0H15L0 34Z" fill={f.fill} style={`animation-delay:${f.delay}s`} />
+      )}
     </g>
   ))}
 </svg>

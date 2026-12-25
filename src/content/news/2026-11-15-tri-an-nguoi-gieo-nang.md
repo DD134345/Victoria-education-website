@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "16/11/2026 15:55"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-11-15-tri-an-nguoi-gieo-nang-1.jpg
+cover_alt: "Tập thể thầy cô Hệ thống Victoria trong chương trình tri ân"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-11-15-tri-an-nguoi-gieo-nang-2.jpg
+    alt: "Các cô giáo nhận hoa trên sân khấu Người gieo nắng"
+  - src: /src/assets/news/2026-11-15-tri-an-nguoi-gieo-nang-3.jpg
+    alt: "Thầy cô chụp ảnh lưu niệm trên sân khấu"
 ---
 
 Hướng tới Ngày Nhà giáo Việt Nam 20/11, Hệ thống Giáo dục Victoria Thăng Long - Newton Kindergarten tổ chức chương trình tri ân **“Người gieo nắng”**, quy tụ các thế hệ cán bộ, giáo viên, nhân viên cùng đại biểu, chuyên gia giáo dục và khách quý.

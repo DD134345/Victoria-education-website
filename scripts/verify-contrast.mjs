@@ -34,6 +34,23 @@ const pairs = [
   ['focus', 'brand-soft', 3, 'focus ring on alt'],
 ];
 
+// Festive themes swap the same tokens, so check their own pairs too.
+const festive = readFileSync('src/styles/festive.css', 'utf8');
+for (const [, name, block] of festive.matchAll(/\[data-theme='([\w-]+)'\]\s*\{([^}]*)\}/g)) {
+  const vars = Object.fromEntries([...block.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
+  for (const [k, v] of Object.entries(vars)) tok[`${name}/${k}`] = v;
+  const t = (k) => (vars[k] ? `${name}/${k}` : k);
+  pairs.push(
+    [t('festive-title'), t('festive-field'), 4.5, `${name}: title`],
+    [t('festive-text'), t('festive-field'), 4.5, `${name}: breadcrumbs`],
+    [t('brand'), 'surface', 4.5, `${name}: links`],
+    [t('brand-ink'), 'surface', 4.5, `${name}: headings`],
+    [t('accent-ink'), 'surface', 4.5, `${name}: date`],
+    [t('brand-ink'), t('brand-soft'), 4.5, `${name}: next/previous links`],
+    ['muted', t('brand-soft'), 4.5, `${name}: next/previous labels`],
+  );
+}
+
 let fail = 0;
 console.log('| Text | Background | Ratio | Min | Use | |\n|---|---|---|---|---|---|');
 for (const [fg, bg, min, use] of pairs) {

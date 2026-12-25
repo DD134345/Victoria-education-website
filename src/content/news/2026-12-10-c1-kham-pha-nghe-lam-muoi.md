@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "25/12/2026 11:51"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-12-10-c1-kham-pha-nghe-lam-muoi-1.jpg
+cover_alt: "Cô giáo cùng các bé C1 khám phá mô hình nghề làm muối"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-12-10-c1-kham-pha-nghe-lam-muoi-2.jpg
+    alt: "Cả lớp C1 ngồi nghe cô kể về nghề làm muối"
+  - src: /src/assets/news/2026-12-10-c1-kham-pha-nghe-lam-muoi-3.jpg
+    alt: "Mô hình ruộng muối làm từ bìa và muối"
 ---
 
 Những hạt muối trắng tinh được tạo ra như thế nào? Để trả lời câu hỏi ấy, các bạn nhỏ lớp **C1** đã cùng nhau khám phá **nghề làm muối** - công việc cần mẫn của những người diêm dân.

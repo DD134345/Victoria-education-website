@@ -1,5 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { THEME_KEYS, NO_THEME } from './lib/themes';
+import { hasPhoto } from './lib/photos';
 import { z } from 'astro/zod';   // same import the scaffold uses; check zod version for .email()/.url() syntax
 
 // Shared approval block. The Publisher copies these from the Sheet stamp (rule 2.1).
@@ -29,10 +31,15 @@ const news = defineCollection({
     title: z.string().max(120), date: z.coerce.date(), summary: z.string().max(200).optional(),
     category: z.enum(['su-kien', 'hoc-tap', 'dinh-duong', 'tuyen-sinh']).default('su-kien'),
     cover: image().optional(), cover_alt: z.string().optional(),
+    photos: z.array(z.object({ src: image(), alt: z.string().min(3) })).optional(), // more photos of the event, shown after the text
     photos_consent_checked: z.boolean().default(false),
+    theme: z.enum([NO_THEME, ...THEME_KEYS]).default(NO_THEME),
+    library_photo: z.string().optional(), // key of a photo already on the site (src/assets/photos), used when there is no cover
     fb_post_id: z.string().optional(), fb_url: z.string().url().optional(),
     lang: z.enum(['vi', 'en']).default('vi'), version: z.number().int().default(1), ...approval,
-  }).refine((d) => !d.cover || d.photos_consent_checked, { message: 'cover image without photo-consent check' }),
+  }).refine((d) => !d.cover || d.photos_consent_checked, { message: 'cover image without photo-consent check' })
+    .refine((d) => !d.photos?.length || d.photos_consent_checked, { message: 'photos without photo-consent check' })
+    .refine((d) => !d.library_photo || d.library_photo === NO_THEME || hasPhoto(d.library_photo), { message: 'library_photo is not a file in src/assets/photos' }),
 });
 
 const notices = defineCollection({

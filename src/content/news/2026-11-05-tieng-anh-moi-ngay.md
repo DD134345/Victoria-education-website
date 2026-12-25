@@ -9,6 +9,14 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "16/11/2026 15:55"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+cover: /src/assets/news/2026-11-05-tieng-anh-moi-ngay-1.jpg
+cover_alt: "Cô giáo cho các bé xem thẻ hình trong giờ tiếng Anh"
+photos_consent_checked: true
+photos:
+  - src: /src/assets/news/2026-11-05-tieng-anh-moi-ngay-2.jpg
+    alt: "Các bé đứng hát cùng cô giáo"
+  - src: /src/assets/news/2026-11-05-tieng-anh-moi-ngay-3.jpg
+    alt: "Cả lớp ngồi học tiếng Anh theo vòng cung"
 ---
 
 Tại Trường Mầm non Newton, **tiếng Anh được đưa vào chương trình học hằng ngày**, giúp các con tiếp xúc ngôn ngữ thường xuyên và hình thành phản xạ giao tiếp từ sớm.

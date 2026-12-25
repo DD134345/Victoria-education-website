@@ -9,6 +9,7 @@ approved_by: newtonthanhha@gmail.com
 approved_at: "16/11/2026 15:55"
 source: fanpage
 fb_url: "https://www.facebook.com/truongmamnonnewtonkdtthanhha"
+library_photo: co-so-vat-chat/01-toa-nha-chinh-cua-truong
 ---
 
 Từ ngày **01/10/2026**, Công ty TNHH Một thành viên Đầu tư và Phát triển Giáo dục Victoria (Hệ thống Giáo dục Victoria Kindergarten) chính thức tiếp nhận và vận hành Trường Mầm non Newton. Người đại diện: PGS.TS Nguyễn Thị Ngân Hoa, Chủ tịch Hội đồng giáo dục, Giám đốc điều hành.
