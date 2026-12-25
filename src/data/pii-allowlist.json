@@ -1,0 +1,5 @@
+{
+  "_note": "Phone numbers and emails that are MEANT to be public on the site (besides the school's own contact in site-config.json). scripts/verify-pii.mjs fails the build on any other phone/email/ID number. Do not add parents' or staff's private details here.",
+  "phones": [],
+  "emails": []
+}
